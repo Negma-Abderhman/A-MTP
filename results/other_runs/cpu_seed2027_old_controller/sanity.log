@@ -1,0 +1,38 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795616565.198725      64 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[1] TV(spec, p) = 0.0043 (sampling noise ~0.01), TV(p, q) = 0.874
+[2] fixed:0     greedy agreement with AR: 64/64 tokens, acc=--, mean_k=0.00, AR rounds=1.00, 3.3 vs AR 3.4 tok/s
+[2] fixed:4     greedy agreement with AR: 64/64 tokens, acc=0.78, mean_k=3.94, AR rounds=0.00, 3.8 vs AR 3.4 tok/s
+[2] adaedl:0.7  greedy agreement with AR: 64/64 tokens, acc=0.96, mean_k=3.71, AR rounds=0.00, 4.4 vs AR 3.4 tok/s
+[2] amtp        greedy agreement with AR: 64/64 tokens, acc=0.84, mean_k=3.35, AR rounds=0.00, 3.9 vs AR 3.4 tok/s
+[2] amtp_lat    greedy agreement with AR: 64/64 tokens, acc=0.88, mean_k=1.33, AR rounds=0.03, 4.3 vs AR 3.4 tok/s
+[2] amtp_hybrid greedy agreement with AR: 64/64 tokens, acc=0.92, mean_k=1.16, AR rounds=0.03, 4.3 vs AR 3.4 tok/s
+[2] fixed:0     greedy agreement with AR: 50/50 tokens, acc=--, mean_k=0.00, AR rounds=1.00, 3.3 vs AR 3.4 tok/s
+[2] fixed:4     greedy agreement with AR: 50/50 tokens, acc=0.54, mean_k=4.00, AR rounds=0.00, 2.8 vs AR 3.4 tok/s
+[2] adaedl:0.7  greedy agreement with AR: 50/50 tokens, acc=0.77, mean_k=1.35, AR rounds=0.00, 3.2 vs AR 3.4 tok/s
+[2] amtp        greedy agreement with AR: 50/50 tokens, acc=0.57, mean_k=3.21, AR rounds=0.00, 2.9 vs AR 3.4 tok/s
+[2] amtp_lat    greedy agreement with AR: 50/50 tokens, acc=0.61, mean_k=1.24, AR rounds=0.03, 3.5 vs AR 3.4 tok/s
+[2] amtp_hybrid greedy agreement with AR: 50/50 tokens, acc=0.78, mean_k=1.19, AR rounds=0.00, 3.6 vs AR 3.4 tok/s
+    AR text: The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, with shorter blue wavelengths being scattered more than longer red wavelengths. This scattering effect makes th
+[3] draft == target acceptance: 1.000
+[4] KV rollback max |logit diff| = 0.0001
+ALL CHECKS PASSED {'target': 'Qwen/Qwen2.5-1.5B-Instruct', 'draft': 'Qwen/Qwen2.5-0.5B-Instruct', 'device': 'cpu', 'dtype': 'float32', 'load_4bit': False, 'target_params': 1543714304, 'draft_params': 494032768, 'shared_vocab': 151936, 'load_seconds': 50.1, 'transformers': '4.57.6', 'torch': '2.11.0+cu130'}
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795628239.022961     258 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[1] TV(spec, p) = 0.0043 (sampling noise ~0.01), TV(p, q) = 0.874
+[2] fixed:0     greedy agreement with AR: 64/64 tokens, acc=--, mean_k=0.00, AR rounds=1.00, 3.2 vs AR 3.3 tok/s
+[2] fixed:4     greedy agreement with AR: 64/64 tokens, acc=0.78, mean_k=3.94, AR rounds=0.00, 3.6 vs AR 3.3 tok/s
+[2] adaedl:0.7  greedy agreement with AR: 64/64 tokens, acc=0.96, mean_k=3.71, AR rounds=0.00, 4.2 vs AR 3.3 tok/s
+[2] amtp        greedy agreement with AR: 64/64 tokens, acc=0.84, mean_k=3.35, AR rounds=0.00, 3.8 vs AR 3.3 tok/s
+[2] amtp_lat    greedy agreement with AR: 64/64 tokens, acc=0.87, mean_k=1.23, AR rounds=0.03, 4.0 vs AR 3.3 tok/s
+[2] amtp_hybrid greedy agreement with AR: 64/64 tokens, acc=0.92, mean_k=1.16, AR rounds=0.03, 4.1 vs AR 3.3 tok/s
+[2] fixed:0     greedy agreement with AR: 50/50 tokens, acc=--, mean_k=0.00, AR rounds=1.00, 3.1 vs AR 3.2 tok/s
+[2] fixed:4     greedy agreement with AR: 50/50 tokens, acc=0.54, mean_k=4.00, AR rounds=0.00, 2.6 vs AR 3.2 tok/s
+[2] adaedl:0.7  greedy agreement with AR: 50/50 tokens, acc=0.77, mean_k=1.35, AR rounds=0.00, 2.9 vs AR 3.2 tok/s
+[2] amtp        greedy agreement with AR: 50/50 tokens, acc=0.57, mean_k=3.21, AR rounds=0.00, 2.8 vs AR 3.2 tok/s
+[2] amtp_lat    greedy agreement with AR: 50/50 tokens, acc=0.61, mean_k=1.24, AR rounds=0.03, 3.3 vs AR 3.2 tok/s
+[2] amtp_hybrid greedy agreement with AR: 50/50 tokens, acc=0.77, mean_k=1.15, AR rounds=0.00, 3.4 vs AR 3.2 tok/s
+    AR text: The sky appears blue because the Earth's atmosphere scatters sunlight in all directions, with shorter blue wavelengths being scattered more than longer red wavelengths. This scattering effect makes th
+[3] draft == target acceptance: 1.000
+[4] KV rollback max |logit diff| = 0.0001
+ALL CHECKS PASSED {'target': 'Qwen/Qwen2.5-1.5B-Instruct', 'draft': 'Qwen/Qwen2.5-0.5B-Instruct', 'device': 'cpu', 'dtype': 'float32', 'load_4bit': False, 'target_params': 1543714304, 'draft_params': 494032768, 'shared_vocab': 151936, 'load_seconds': 26.0, 'transformers': '4.57.6', 'torch': '2.11.0+cu130'}

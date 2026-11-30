@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Throughput relative to the best fixed speculation length of each setting (1.000 = the fixed $k$ that was fastest in that setting, chosen in hindsight). AdaEDL uses its best initial threshold per setting. The last two rows summarise robustness across all seven settings.}
+\label{tab:robust}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{3}{c}{Fixed length} & & \multicolumn{3}{c}{A-MTP} \\
+\cmidrule(lr){2-4}\cmidrule(lr){6-8}
+Setting & $k{=}1$ & $k{=}2$ & $k{=}4$ & AdaEDL & acc+mem & \textbf{+lat} & hybrid \\
+\midrule
+CPU edge, $T{=}0$ & 0.952 & 1.000 & 0.782 & 0.845 & 0.810 & 0.959 & 0.891 \\
+T4 GPU, $T{=}0$ & 1.000 & 0.952 & 0.826 & 0.816 & 0.853 & 0.948 & 0.906 \\
+T4 GPU, $T{=}1$ & 1.000 & 0.952 & 0.815 & 0.787 & 0.839 & 0.943 & 0.920 \\
+Edge--cloud, 20 ms & 0.998 & 1.000 & 0.904 & 0.862 & 0.928 & 0.958 & 0.903 \\
+Edge--cloud, 50 ms & 0.945 & 1.000 & 0.967 & 0.907 & 0.969 & 0.973 & 0.906 \\
+Edge--cloud, 100 ms & 0.863 & 0.964 & 1.000 & 0.912 & 0.990 & 0.949 & 0.872 \\
+Edge--cloud, varying & 0.956 & 1.000 & 0.950 & 0.892 & 0.985 & 0.971 & 0.902 \\
+\midrule
+Worst case & 0.863 & 0.952 & 0.782 & 0.787 & 0.810 & 0.943 & 0.872 \\
+Mean & 0.959 & 0.981 & 0.892 & 0.860 & 0.911 & 0.957 & 0.900 \\
+\bottomrule
+\end{tabular}
+\end{table*}

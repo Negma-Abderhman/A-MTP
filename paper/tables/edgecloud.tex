@@ -1,0 +1,23 @@
+\begin{table*}[t]
+\centering
+\caption{Emulated edge--cloud deployment (T4): the draft model runs on the device and every call to the target model costs one network round trip (10\% jitter). Varying: the RTT cycles through 20, 100 and 50 ms every 32 tokens. Cloud-only AR pays a single request round trip and streams its tokens.}
+\label{tab:edgecloud}
+\footnotesize
+\begin{tabular}{lccccccc}
+\toprule
+ & \multicolumn{2}{c}{RTT 20 ms} & \multicolumn{2}{c}{RTT 50 ms} & \multicolumn{2}{c}{RTT 100 ms} & Varying \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(lr){8-8}
+Method & Tok/s & $\bar k$ & Tok/s & $\bar k$ & Tok/s & $\bar k$ & Tok/s \\
+\midrule
+Cloud-only AR & 21.6 & -- & 21.5 & -- & 21.1 & -- & 21.7 \\
+Fixed $k{=}1$ & 18.6 & 1.00 & 14.1 & 1.00 & 10.1 & 1.00 & 15.0 \\
+Fixed $k{=}2$ & 18.7 & 2.00 & 15.0 & 2.00 & 11.3 & 2.00 & 15.6 \\
+Fixed $k{=}4$ & 16.9 & 3.98 & 14.5 & 3.98 & 11.7 & 3.98 & 14.9 \\
+Fixed $k{=}8$ & 13.6 & 7.86 & 12.3 & 7.86 & 10.8 & 7.86 & 12.6 \\
+AdaEDL & 16.1 & 2.02 & 13.6 & 2.02 & 10.7 & 2.02 & 14.0 \\
+A-MTP acc.+mem. & 17.3 & 3.27 & 14.5 & 3.27 & 11.6 & 3.27 & 15.4 \\
+A-MTP acc.+mem.+lat. & 17.9 & 1.56 & 14.6 & 2.22 & 11.1 & 2.79 & 15.2 \\
+A-MTP hybrid & 16.8 & 0.83 & 13.6 & 1.35 & 10.2 & 1.48 & 14.1 \\
+\bottomrule
+\end{tabular}
+\end{table*}

@@ -1,0 +1,17 @@
+{"test": "exact_one_step", "n_positions": 384, "max_tv_out_vs_p": 1.7891566870656405e-07, "mean_tv_out_vs_p": 3.7819418425226015e-08, "mean_tv_p_vs_q": 0.2338911459079387, "mean_acceptance_1_minus_tv": 0.7661088540920613}
+{"test": "monte_carlo_verify", "prefix": 0, "samples": 8000, "tv_spec_vs_p": 0.0010374807715132352, "tv_direct_vs_p": 0.0020825112492891297, "tv_p_vs_q": 0.005275737028568983, "chi2_pvalue": 0.1186379223977671, "chi2_bins": 5}
+{"test": "monte_carlo_verify", "prefix": 1, "samples": 8000, "tv_spec_vs_p": 0.0171165015622678, "tv_direct_vs_p": 0.014281735522494409, "tv_p_vs_q": 0.2062554508447647, "chi2_pvalue": 0.43987572508035294, "chi2_bins": 22}
+{"test": "monte_carlo_verify", "prefix": 2, "samples": 8000, "tv_spec_vs_p": 0.00012017023403067485, "tv_direct_vs_p": 0.00011140007848488512, "tv_p_vs_q": 0.00010182912228628993, "chi2_pvalue": 0.8466934470694457, "chi2_bins": 2}
+{"test": "monte_carlo_verify", "prefix": 3, "samples": 8000, "tv_spec_vs_p": 0.0003557539601027354, "tv_direct_vs_p": 0.0003640284602491208, "tv_p_vs_q": 0.00036140932934358716, "chi2_pvalue": 0.5926663994284778, "chi2_bins": 2}
+{"test": "end_to_end", "prompt": 0, "position": 0, "samples": 200, "tv_ar_vs_amtp": 0.04500000000000001, "tv_ar_vs_ar": 0.045000000000000005}
+{"test": "end_to_end", "prompt": 0, "position": 1, "samples": 200, "tv_ar_vs_amtp": 0.14000000000000007, "tv_ar_vs_ar": 0.15500000000000005}
+{"test": "end_to_end", "prompt": 0, "position": 2, "samples": 200, "tv_ar_vs_amtp": 0.12500000000000003, "tv_ar_vs_ar": 0.15}
+{"test": "end_to_end", "prompt": 0, "position": 3, "samples": 200, "tv_ar_vs_amtp": 0.165, "tv_ar_vs_ar": 0.215}
+{"test": "end_to_end", "prompt": 1, "position": 0, "samples": 200, "tv_ar_vs_amtp": 0.030000000000000006, "tv_ar_vs_ar": 0.030000000000000006}
+{"test": "end_to_end", "prompt": 1, "position": 1, "samples": 200, "tv_ar_vs_amtp": 0.035, "tv_ar_vs_ar": 0.030000000000000006}
+{"test": "end_to_end", "prompt": 1, "position": 2, "samples": 200, "tv_ar_vs_amtp": 0.05, "tv_ar_vs_ar": 0.03500000000000001}
+{"test": "end_to_end", "prompt": 1, "position": 3, "samples": 200, "tv_ar_vs_amtp": 0.035, "tv_ar_vs_ar": 0.049999999999999996}
+{"test": "end_to_end", "prompt": 2, "position": 0, "samples": 200, "tv_ar_vs_amtp": 0.10999999999999997, "tv_ar_vs_ar": 0.06999999999999998}
+{"test": "end_to_end", "prompt": 2, "position": 1, "samples": 200, "tv_ar_vs_amtp": 0.13, "tv_ar_vs_ar": 0.10999999999999999}
+{"test": "end_to_end", "prompt": 2, "position": 2, "samples": 200, "tv_ar_vs_amtp": 0.25, "tv_ar_vs_ar": 0.19}
+{"test": "end_to_end", "prompt": 2, "position": 3, "samples": 200, "tv_ar_vs_amtp": 0.25, "tv_ar_vs_ar": 0.205}

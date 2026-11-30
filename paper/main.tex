@@ -1,0 +1,313 @@
+% A-MTP: Resource-Aware Adaptive Multi-Token Prediction with Draft Models on Edge Devices
+% Compiles with IEEEtran (Overleaf); falls back to a two-column article layout if IEEEtran.cls is missing.
+\IfFileExists{IEEEtran.cls}{\documentclass[conference]{IEEEtran}}{\documentclass[10pt,twocolumn]{article}\usepackage[margin=0.7in]{geometry}}
+\makeatletter\@ifclassloaded{IEEEtran}{\let\ieeeloaded\relax}{}\makeatother
+\ifdefined\ieeeloaded\else
+  \newcommand{\IEEEauthorblockN}[1]{#1\\}
+  \newcommand{\IEEEauthorblockA}[1]{{\small #1}}
+  \newenvironment{IEEEkeywords}{\par\noindent\textit{Index Terms}---}{\par}
+\fi
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{positioning,arrows.meta,fit}
+\usepackage{cite}
+\usepackage[hidelinks]{hyperref}
+
+\newtheorem{proposition}{Proposition}
+
+\begin{document}
+
+\title{A-MTP: Resource-Aware Adaptive Multi-Token Prediction\\with Draft Models for LLM Inference on Edge Devices}
+
+\author{%
+\IEEEauthorblockN{Negma Abderhman}
+\IEEEauthorblockA{Alamein International University (AIU), Egypt}
+\and
+\IEEEauthorblockN{Mohamed Elkholy}
+\IEEEauthorblockA{Alamein International University (AIU), Egypt}
+}
+
+\maketitle
+
+\begin{abstract}
+Speculative decoding lets a small draft model propose several future tokens that a large target model verifies in one pass, a training-free form of multi-token prediction. Its benefit depends on the speculation length $k$, and the best $k$ depends on the device, the workload, the available memory and, when the target runs remotely, the network. We present A-MTP, a lightweight runtime controller that selects $k$ before every round from three signals: the observed acceptance rate, a memory-feasibility gate, and measured draft and verification costs. A-MTP keeps a per-$k$ table of measured verification times instead of assuming a cost model, falls back to plain autoregressive decoding when speculation is predicted not to pay off, and leaves the distribution-preserving verification step unchanged. We evaluate it on the six Spec-Bench tasks with Qwen2.5 models on a 2-thread CPU (1.5B target), a T4 GPU (3B target) and an emulated edge--cloud link. We find that verification cost on the CPU is a staircase in $k$ (309\,ms for $k\le2$, 576--582\,ms for $k=3$--$5$), which misleads cost-model-based controllers. Across seven settings, A-MTP reaches at least 94.3\% of the throughput of the best fixed $k$ chosen in hindsight for each setting, without per-device tuning. It is 13--24\% faster than AdaEDL and 16--18\% faster than Hugging Face's heuristic schedule (Wilcoxon $p<10^{-3}$). Under memory pressure it never speculates beyond one token while memory is below the safety threshold, whereas the baselines do so in 98--100\% of such rounds. A fixed $k=2$ was equally robust in our settings, and we report this alongside the other limitations.
+\end{abstract}
+
+\begin{IEEEkeywords}
+Large language models, multi-token prediction, speculative decoding, edge computing, adaptive inference, resource-aware computing.
+\end{IEEEkeywords}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Large language models (LLMs) generate text one token at a time: every new token requires a full forward pass of the model. On edge devices---laptops, phones, embedded boards---this sequential dependency, together with limited memory bandwidth, compute and memory capacity, makes generation slow.
+
+\emph{Multi-token prediction} attacks this bottleneck by producing several tokens per expensive step. One family trains the model itself to predict several future tokens with additional heads~\cite{gloeckle2024mtp,cai2024medusa}. A second, training-free family is \emph{speculative decoding}~\cite{leviathan2023fast,chen2023accelerating}: a small \emph{draft} model proposes $k$ tokens, and the large \emph{target} model scores all of them in a single forward pass and accepts a prefix of them. With the right acceptance rule, the output distribution is exactly that of the target model~\cite{leviathan2023fast}. Because the draft model is small, it is a natural fit for devices that cannot run the target model quickly, or at all; it can run next to the target on the device or alone on the device with the target in the cloud~\cite{li2026flexspec,zhang2026picospec}.
+
+The speculation length $k$ decides whether speculative decoding helps. If $k$ is too small, the target is called too often; if $k$ is too large, the draft wastes time on tokens that are rejected. The best value depends on how well the draft predicts the current text, which changes from prompt to prompt~\cite{huang2025specdecpp,mamou2024disco,agrawal2024adaedl}. On edge devices it also depends on the hardware: how expensive the draft is relative to the target, how verification cost grows with $k$, how much memory is free, and, in edge--cloud deployments, the network round-trip time. Existing adaptive methods adjust $k$ from acceptance information~\cite{huang2025specdecpp,mamou2024disco,agrawal2024adaedl,gante2023assisted} or from the channel state~\cite{li2026flexspec}, but they do not measure the device costs that decide whether, and how much, to speculate.
+
+This paper presents A-MTP, a runtime controller that chooses $k_t$ before every speculation round. Our contributions are:
+\begin{itemize}
+\item \textbf{A resource-aware controller.} A-MTP combines an acceptance-rate estimate, a memory-feasibility gate, and a goodput objective computed from \emph{measured} draft and verification costs. It allows $k_t=0$, a plain autoregressive step, so it can fall back to normal decoding where speculation does not pay off. It requires no training and leaves the verification rule, and hence the output distribution, unchanged.
+\item \textbf{A measurement finding.} On a CPU, verification time is a staircase in $k$ rather than a line. A controller that fits a linear cost model chose $k=1$ where $k=2$ was faster, which led to the per-$k$ cost table that A-MTP now uses.
+\item \textbf{An evaluation in three regimes.} We evaluate on a 2-thread CPU, a T4 GPU and an emulated edge--cloud link on the six Spec-Bench tasks~\cite{xia2024unlocking}. We compare against fixed $k$, AdaEDL~\cite{agrawal2024adaedl} and Hugging Face's heuristic schedule~\cite{gante2023assisted}, and include an ablation, a memory-pressure test and statistical tests of output fidelity.
+\item \textbf{An honest account} of where adaptation helps and where it does not, including a hybrid variant that did not help and the robustness of a well-chosen fixed $k$.
+\end{itemize}
+
+%=====================================================================
+\section{Background and Related Work}
+%=====================================================================
+\subsection{Speculative decoding}
+An autoregressive model factorises $P(x_{1:T})=\prod_t P(x_t\mid x_{<t})$ and generates one token per target forward pass. In speculative decoding~\cite{leviathan2023fast,chen2023accelerating} a draft model with next-token distribution $q$ proposes $y_1,\dots,y_k$. The target computes its distributions $p_1,\dots,p_{k+1}$ for all positions in one pass. Token $y_i$ is accepted with probability $\min\!\left(1,\,p_i(y_i)/q_i(y_i)\right)$. At the first rejection a replacement is drawn from the residual $\mathrm{norm}(\max(0,p_i-q_i))$. If all $k$ are accepted, a bonus token is drawn from $p_{k+1}$. The emitted tokens follow the target distribution exactly. Under greedy decoding, a draft token is accepted when it equals the target's argmax.
+
+\subsection{Multi-token prediction}
+Gloeckle et al.~\cite{gloeckle2024mtp} train models to predict the next $n$ tokens with independent heads on a shared trunk, and use the extra heads for self-speculative decoding. Medusa~\cite{cai2024medusa} adds decoding heads to an existing model, and EAGLE~\cite{li2024eagle} drafts at the feature level. DeepSeek-V3 uses an MTP module during training~\cite{deepseek2024v3}. These approaches need training or fine-tuning. A-MTP instead uses an off-the-shelf draft model from the same family, so it can be deployed on a device without any training.
+
+\subsection{Adaptive speculation length}
+Leviathan et al.~\cite{leviathan2023fast} derive the optimal fixed $k$ under a constant acceptance rate. SpecDec++~\cite{huang2025specdecpp} formulates the choice as a Markov decision process and trains an acceptance-prediction head. DISCO~\cite{mamou2024disco} trains a classifier that decides after each draft token whether to continue. AdaEDL~\cite{agrawal2024adaedl} is training-free: drafting stops when an entropy-based lower bound on the acceptance probability, $1-\sqrt{\gamma H_q}$, falls below a threshold $\lambda$ that is adapted from the acceptance rate. Hugging Face's assisted generation uses a heuristic schedule that increases $k$ by two after a fully accepted round and decreases it by one otherwise~\cite{gante2023assisted}. All of these act on acceptance information. None measures the device's draft and verification costs, and none falls back to plain decoding when the device makes speculation unprofitable.
+
+\subsection{Edge and edge--cloud inference}
+EdgeLLM~\cite{xu2025edgellm} studies speculative decoding on mobile devices. In edge--cloud speculative decoding the draft runs on the device and the target in the cloud~\cite{li2026flexspec,zhang2026picospec}. FlexSpec~\cite{li2026flexspec} adapts the draft length to the wireless channel state. A-MTP handles the network implicitly: the round-trip time is part of the measured verification cost.
+
+%=====================================================================
+\section{Problem Formulation}
+%=====================================================================
+Let $c_d$ be the draft cost per token, $c_v(k)$ the time to verify $k$ draft tokens (one target pass over $k{+}1$ positions, plus any network round trip), and $c_{\mathrm{ar}}$ the time of one plain target step. If each draft token is accepted independently with probability $\alpha$, the expected number of tokens emitted per round is
+\begin{equation}
+E(k,\alpha)=\sum_{i=0}^{k}\alpha^{i}=\frac{1-\alpha^{k+1}}{1-\alpha},
+\label{eq:expected}
+\end{equation}
+counting the corrected or bonus token~\cite{leviathan2023fast}. The goodput (tokens per second) of speculation with length $k$ is
+\begin{equation}
+G(k)=\frac{E(k,\alpha)}{k\,c_d+c_v(k)},\qquad G(0)=\frac{1}{c_{\mathrm{ar}}}.
+\label{eq:goodput}
+\end{equation}
+At round $t$ the controller chooses
+\begin{equation}
+k_t\in\arg\max_{k\in\{0,k_{\min},\dots,k_{\max}\}} \hat G_t(k)\quad\text{s.t.}\quad k\le 1 \text{ if } m_t<m_{\mathrm{safe}},
+\label{eq:objective}
+\end{equation}
+where $\hat G_t$ uses running estimates of $\alpha$, $c_d$, $c_v(\cdot)$ and $c_{\mathrm{ar}}$, and $m_t$ is the free memory. Three facts make this hard on edge devices. First, $\alpha$ changes with the content. Second, the ratio $c_d/c_v$ differs widely between devices, and it decides whether speculation is profitable at all. Third, $c_v(k)$ need not be linear in $k$ (Section~\ref{sec:costs}).
+
+%=====================================================================
+\section{The A-MTP Controller}
+%=====================================================================
+Fig.~\ref{fig:arch} shows the framework. The controller runs on the host before each round, reads the runtime monitor, and passes $k_t$ to the draft model. Verification is unchanged.
+
+\begin{figure}[t]
+\centering
+\begin{tikzpicture}[node distance=4mm and 5mm, every node/.style={font=\scriptsize},
+  box/.style={draw, rounded corners=2pt, align=center, minimum width=26mm, minimum height=7mm, fill=#1},
+  box/.default=white, arr/.style={-{Stealth[length=2mm]}, thick}]
+\node[box=blue!8] (draft) {Draft model (on device)\\proposes $\le k_t$ tokens};
+\node[box=blue!8, below=of draft] (target) {Target model\\verifies in one pass};
+\node[box, below=of target] (out) {Accepted tokens\\$+$ 1 target token};
+\node[box=orange!12, right=12mm of draft] (ctrl) {A-MTP controller\\$k_t=\arg\max \hat G_t(k)$};
+\node[box=green!10, below=of ctrl, minimum height=15mm] (mon) {Runtime monitor\\acceptance $\hat\alpha_t$, $r_t$\\free memory $m_t$\\costs $c_d$, $c_v(k)$, $c_{\mathrm{ar}}$};
+\draw[arr] (ctrl) -- node[above]{$k_t$} (draft);
+\draw[arr] (draft) -- (target);
+\draw[arr] (target) -- (out);
+\draw[arr] (out.east) -| node[pos=0.25, below]{feedback} (mon.south);
+\draw[arr] (mon) -- (ctrl);
+\draw[arr, dashed] (ctrl.south west) -- node[right, pos=0.75, xshift=1mm]{\tiny $k_t{=}0$: AR step} (target.north east);
+\end{tikzpicture}
+\caption{A-MTP. The controller chooses $k_t$ from measured signals; $k_t{=}0$ bypasses the draft model. The verification rule is the standard distribution-preserving one.}
+\label{fig:arch}
+\end{figure}
+
+\subsection{Acceptance estimation}
+After round $t$ with $k_t>0$ drafted and $n_t$ accepted tokens, we keep two estimates. The first is the round acceptance ratio of the original proposal, smoothed with an exponentially weighted moving average (EWMA):
+\begin{equation}
+\rho_t=\frac{n_t}{k_t},\qquad r_t=\beta\rho_t+(1-\beta)r_{t-1}.
+\end{equation}
+The ratio $\rho_t$ is biased downward for large $k_t$, because drafting stops at the first rejection. For the goodput model we therefore estimate the per-token acceptance probability with discounted counts:
+\begin{equation}
+\hat\alpha_t=\frac{\sum_s\lambda^{t-s} n_s}{\sum_s\lambda^{t-s}\left(n_s+\mathbb{1}[n_s<k_s]\right)},
+\end{equation}
+that is, accepted tokens divided by accepted tokens plus rejections ($\lambda=0.9$).
+
+\subsection{Memory gate}
+The monitor reports the free memory $m_t$: free GPU memory plus memory cached but unused by the framework, or available host RAM on a CPU. The gate is
+\begin{equation}
+g_t=\mathbb{1}[m_t\ge m_{\mathrm{safe}}].
+\end{equation}
+If $g_t=0$, the current round is clamped to $k_t\le k_{\min}=1$, and the next choice may only decrease.
+
+\subsection{Latency-aware selection with a measured cost table}
+A-MTP measures the time of every draft step and every verification. It keeps an EWMA of $c_d$ per draft token and a table $\hat c_v[k]$ of verification times, one entry per value of $k$ used so far. Entry $\hat c_v[0]$ holds the time of a plain autoregressive step, which is measured once in the first round. An unmeasured $k$ is interpolated between its measured neighbours; above the largest measured $k$ it is extrapolated flat, which is optimistic. The table is then made non-decreasing in $k$. To avoid jumping to unmeasured lengths, the candidate set is limited to one above the largest measured $k$: the controller explores upward one step at a time and corrects itself once it has measured a cost. It then picks $k_t$ by~\eqref{eq:objective}. It falls back to $k_t=0$ when $1/\hat c_{\mathrm{ar}}$ exceeds the best speculative goodput by a margin of 3\%. While in fallback, it probes with $k=2$ every 16 rounds to refresh $\hat\alpha$. Algorithm~\ref{alg:amtp} summarises the loop.
+
+\begin{algorithm}[t]
+\caption{A-MTP decoding loop}
+\label{alg:amtp}
+\begin{algorithmic}[1]
+\small
+\Require target $P$, draft $Q$, prompt $x$, bounds $k_{\min},k_{\max}$, $m_{\mathrm{safe}}$
+\State $k\gets 0$ \Comment{first round measures one AR step}
+\While{not finished}
+  \State $m\gets$ free memory; $g\gets\mathbb{1}[m\ge m_{\mathrm{safe}}]$
+  \If{$g=0$ and $k>1$} $k\gets k_{\min}$ \EndIf
+  \If{$k=0$}
+     \State one target step; sample $y\sim p$; update $\hat c_{\mathrm{ar}}$
+  \Else
+     \State draft $y_{1..k}\sim Q$ \Comment{optional entropy stop}
+     \State verify with $P$ in one pass (exact rule, \S II-A)
+     \State update $r,\hat\alpha,\hat c_d,\hat c_v[k]$
+  \EndIf
+  \State append emitted tokens; roll back KV caches
+  \State $\mathcal K\gets\{k_{\min},\dots,\min(k_{\max},\max_{\text{measured}}k+1)\}$
+  \State $k^\star\gets\arg\max_{k\in\mathcal K}E(k,\hat\alpha)/(k\hat c_d+\hat c_v[k])$
+  \State $k\gets 0$ if $1/\hat c_{\mathrm{ar}}>1.03\,G(k^\star)$ else $k^\star$ \Comment{probe every 16}
+  \If{$g=0$} $k\gets\min(k,\max(k_{\mathrm{prev}}-1,k_{\min}))$ \EndIf
+\EndWhile
+\end{algorithmic}
+\end{algorithm}
+
+\subsection{Variants}
+Two variants support the analysis. \emph{A-MTP (acc.+mem.)} is the threshold policy of our original proposal: it raises $k$ by one when $r_t\ge\tau_h$ and $g_t=1$, lowers it by one when $r_t<\tau_l$ or $g_t=0$, and otherwise keeps it ($\tau_l=0.4$, $\tau_h=0.7$, $\beta=0.3$). \emph{A-MTP hybrid} adds AdaEDL's entropy criterion inside a round: $k_t$ becomes a cap, and drafting stops early when $1-\sqrt{\gamma H_q}<\lambda$.
+
+\subsection{Output correctness}
+\begin{proposition}
+If $k_t$ (and any early-stopping decision) is a function of the generated prefix, the draft distributions and exogenous measurements only, then A-MTP emits tokens with exactly the target model's distribution.
+\end{proposition}
+\emph{Sketch.} Conditional on the prefix, a round with $k_t=0$ samples directly from $p$. A round with $k_t>0$ applies the speculative sampling rule, which emits a first token distributed as $p$ for any draft distribution~\cite{leviathan2023fast}; the argument repeats position by position. The choice of $k_t$ does not depend on the round's own random draws, so it acts as a stopping rule that does not change the conditional distributions. The same argument covers drafting that stops on draft entropy, as in AdaEDL and the hybrid. \hfill$\square$
+
+%=====================================================================
+\section{Experimental Setup}
+%=====================================================================
+\textbf{Models and hardware.} We use Qwen2.5-Instruct models~\cite{qwen2024qwen25}, which share one tokenizer.
+\begin{itemize}
+\item \emph{CPU edge:} 1.5B target and 0.5B draft in fp32 on a Kaggle CPU VM restricted to two threads (31\,GB RAM). This setting stands in for a laptop-class edge device.
+\item \emph{T4 GPU:} 3B target and 0.5B draft in fp16 on an NVIDIA T4 (16\,GB).
+\item \emph{Edge--cloud:} the T4 setting with an emulated network. Every target call (verification or AR step) waits one round trip of 20, 50 or 100\,ms with 10\% Gaussian jitter. In the varying condition the round trip cycles through 20, 100 and 50\,ms every 32 tokens.
+\end{itemize}
+The implementation uses PyTorch 2.11 and Hugging Face Transformers 4.57.6 with KV-cache rollback.
+
+\textbf{Prompts.} We use the six Spec-Bench subtasks~\cite{xia2024unlocking}: MT-Bench, translation, summarization, QA, mathematical reasoning and RAG. The first turn of each question is used. The final evaluation prompts were sampled with seed 2027. Development and pilot runs used a different seed (1234), and no hyper-parameter was tuned on the evaluation prompts.
+
+\textbf{Scale.} The CPU runs use 3 prompts per task with 96 new tokens each. The T4 runs use 5 prompts per task with 256 new tokens, at temperatures $T{=}0$ and $T{=}1$. Every method runs on the same prompts, interleaved, in the same session.
+
+\textbf{Baselines.} We compare against autoregressive decoding (AR), fixed $k\in\{1,2,4\}$ (and $k{=}8$ on the T4), AdaEDL with the paper's defaults ($\gamma{=}0.2$, $\beta_1{=}0.5$, $\beta_2{=}0.9$, $\epsilon{=}0.01$, target acceptance 0.9) and Hugging Face assisted generation with its heuristic schedule (T4 only). AdaEDL's initial threshold is not specified in~\cite{agrawal2024adaedl}, so we run $\lambda_0\in\{0.5,0.7,0.9\}$ on the T4 and $\{0.7,0.9\}$ on the CPU, and report the best value in hindsight. All speculative methods use $k_{\max}=8$.
+
+\textbf{Metrics.} Throughput includes prefill. Speedup is the mean per-prompt ratio to AR, with 95\% $t$-intervals across prompts. Paired comparisons use the two-sided Wilcoxon signed-rank test over prompts. We also report time to first token (TTFT), acceptance rate, mean $k$, peak memory and controller overhead.
+
+\textbf{Memory pressure.} A ballast buffer occupies memory for 32 of every 64 generated tokens, leaving free memory below $m_{\mathrm{safe}}$: 1\,GB on the T4 and 2\,GB on the CPU. Its allocation time is excluded from all timings. A round is \emph{unsafe} if it speculates with $k>1$ while $m_t<m_{\mathrm{safe}}$.
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+\subsection{Measured costs: why a cost model must be measured}\label{sec:costs}
+Fig.~\ref{fig:costs} shows the measured costs. On the T4, verifying up to eight draft tokens costs the same as one target step (45--46\,ms). The 0.5B draft, however, costs 30\,ms per token, 65\% of a 3B target step, because both models are bound by kernel-launch overhead. On the CPU, the draft costs 113\,ms per token, 38\% of a target step (295\,ms), but verification is a staircase: 309--313\,ms for $k\le2$, 576--582\,ms for $k=3$--$5$, and 839--843\,ms for $k=6$--$8$. In a pilot run, a version of the controller that fitted a linear cost model averaged over this staircase, overestimated the cost of $k=2$, and chose $k=1$ (1.05$\times$ vs.\ 1.13$\times$ for $k=2$). This is why A-MTP keeps a per-$k$ table.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/costs.pdf}
+\caption{Measured cost of verifying $k$ draft tokens, of one plain target step, and of drafting one token. Means over all rounds of all methods on the evaluation prompts.}
+\label{fig:costs}
+\end{figure}
+
+\input{tables/main.tex}
+
+\subsection{Main results}
+Table~\ref{tab:main} gives the main results. On the CPU, speculation pays off. A fixed $k{=}2$ is fastest (1.17$\times$), and A-MTP reaches 1.12$\times$. On the T4, the draft is too expensive relative to the target: only $k{=}1$ is faster than AR (1.06$\times$ at $T{=}0$, 1.03$\times$ at $T{=}1$), and larger fixed $k$ loses up to 37\%. A-MTP falls back to AR in 38\% ($T{=}0$) and 49\% ($T{=}1$) of its rounds and stays at 1.00$\times$ and 0.97$\times$. The threshold policy of the original proposal (acc.+mem.), which uses no cost information, is slower than AR in every setting (0.86--0.94$\times$). AdaEDL is also slower than AR in every setting, including with its best initial threshold. The hybrid is consistently slower than A-MTP without the entropy stop.
+
+\input{tables/significance.tex}
+
+Table~\ref{tab:sig} quantifies the comparisons. A-MTP is faster than the best AdaEDL configuration on 71 of 78 prompts (13--24\%, $p\le1.5\times10^{-4}$) and faster than Hugging Face's heuristic schedule on 54 of 60 (16--18\%, $p<10^{-5}$). It is 4--5.5\% slower than the best fixed $k$ of each setting, and the difference is significant.
+
+\subsection{Robustness across settings}
+The best fixed $k$ is not the same everywhere: $k{=}2$ on the CPU, $k{=}1$ on the T4, $k{=}4$ at a 100\,ms round trip. Table~\ref{tab:robust} normalises every method by the best fixed $k$ of each setting. A-MTP's worst case over the seven settings is 0.943, and its mean is 0.957. This is better than $k{=}1$ (worst 0.863), $k{=}4$ (0.782), AdaEDL (0.787) and the proposal's threshold policy (0.810). A fixed $k{=}2$, however, was also robust in our settings (worst 0.952, mean 0.981). A practitioner who picks $k{=}2$ would therefore have done slightly better than A-MTP in throughput on these two model pairs. A-MTP's advantages over such a choice are the memory safety, the network adaptation and the fallback reported below, and that it needs no prior measurement campaign to find the right $k$.
+
+\input{tables/robust.tex}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/cpu_tasks.pdf}
+\caption{CPU edge: speedup per Spec-Bench task. Gains vary strongly across tasks, and on RAG every method is slower than AR.}
+\label{fig:tasks}
+\end{figure}
+
+\textbf{Per task.} Fig.~\ref{fig:tasks} shows the CPU results per task. Mathematical reasoning and MT-Bench benefit most (A-MTP 1.32$\times$ and 1.31$\times$). RAG prompts are long and their continuations are hard to predict; on the CPU every speculative method is slower than AR on them (0.80--0.87$\times$).
+
+\textbf{Task switching.} In a stream that cycles through the six tasks while keeping the controller state, A-MTP reaches 1.14$\times$ on the CPU (fixed $k{=}2$: 1.17$\times$; AdaEDL: 0.99$\times$) and 0.97$\times$ on the T4 (fixed $k{=}2$: 0.98$\times$; AdaEDL: 0.81$\times$; fixed $k{=}8$: 0.60$\times$).
+
+\textbf{Prompt and output length.} With prompts of 64--512 tokens (CPU) or 64--1536 tokens (T4) and fixed output lengths of 64--128 or 64--256 tokens, A-MTP stays between 0.99$\times$ and 1.04$\times$ on the CPU and between 0.87$\times$ and 0.92$\times$ on the T4. This is the best of the speculative methods in that grid; fixed $k{=}4$ reached 0.75--0.87$\times$ and 0.63--0.70$\times$. Fixed $k{=}2$ was not included in this grid. On the T4, exploration and periodic probing cost A-MTP 8--13\% against pure AR.
+
+\subsection{Behaviour under memory pressure}
+\input{tables/memory.tex}
+Table~\ref{tab:memory} reports the memory-pressure test. Fixed $k$ and AdaEDL ignore free memory and speculate beyond one token in 98--100\% of the low-memory rounds. All A-MTP variants have no unsafe round. They are also the fastest methods under pressure; on the T4 this is mainly because the latency signal already avoids unprofitable deep speculation. Fig.~\ref{fig:memtrace} shows a trace: A-MTP measures one AR step, explores $k=1,2,3$, settles at $k{=}2$, drops to $k{=}1$ while memory is low, and returns to $k{=}2$ afterwards. In our models the speculative state is small: peak memory differs by less than 0.05\,GB between methods. The gate therefore protects against the deeper speculation that larger vocabularies, tree drafts or batching would make costly, rather than saving memory here.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/memtrace.pdf}
+\caption{CPU edge, MT-Bench prompt: A-MTP's $k_t$ (top) and free memory (bottom). Shaded: memory below $m_{\mathrm{safe}}$.}
+\label{fig:memtrace}
+\end{figure}
+
+\subsection{Ablation}
+\input{tables/ablation.tex}
+In the ablation (Table~\ref{tab:ablation}), the acceptance signal alone speculates unsafely in 22 (CPU) and 196 (T4) low-memory rounds. The memory signal alone is safe but slow, because it grows $k$ whenever memory allows. Adding the latency signal gives the largest gain on both devices: 2.79$\to$3.09 tokens/s on the CPU and 20.8$\to$21.0 on the T4. Disabling the AR fallback did not hurt under this protocol (3.13 and 21.4 tokens/s). Under memory pressure, $k$ is capped at one anyway, which leaves little for the fallback to gain. The entropy stop of the hybrid reduced throughput on both devices.
+
+\subsection{Edge--cloud deployment}
+\input{tables/edgecloud.tex}
+When the target is remote (Table~\ref{tab:edgecloud}), every verification costs a round trip, so larger $k$ becomes worthwhile. A-MTP raises its mean $k$ from 1.56 at 20\,ms to 2.22 at 50\,ms and 2.79 at 100\,ms (Fig.~\ref{fig:eck}). AdaEDL keeps the same $k$ ($\bar k{=}2.02$) regardless of the network. A-MTP's throughput is within 2.7--5.1\% of the best fixed $k$ at every round trip, while the best fixed $k$ changes from 2 to 4. As expected, all collaborative methods are slower than cloud-only generation, which pays a single round trip. Their value is the reduced cloud load: A-MTP calls the target 0.42--0.50 times per generated token.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.85\columnwidth]{figs/ec_k.pdf}
+\caption{Edge--cloud: mean speculation length vs.\ network round-trip time.}
+\label{fig:eck}
+\end{figure}
+
+\subsection{Output fidelity}
+\input{tables/fidelity.tex}
+We tested output fidelity in three ways at $T{=}1$ on the T4.
+\begin{itemize}
+\item \emph{Closed form.} At 384 token positions of real prefixes, the closed-form distribution of the emitted token differs from $p$ by at most $1.8\times10^{-7}$ in total variation (float64), while $p$ and $q$ differ by 0.23 on average.
+\item \emph{Monte Carlo.} Running the actual verification routine 8{,}000 times per prefix gives distributions as close to $p$ as direct sampling, and every $\chi^2$ test has $p>0.1$ (Table~\ref{tab:fidelity}).
+\item \emph{End to end.} For 200 sampled continuations per prompt, the per-position token distributions of A-MTP differ from AR by a total variation of 0.114, against 0.107 between two independent AR runs.
+\end{itemize}
+Under greedy decoding, A-MTP reproduces the AR output exactly on all CPU prompts (fp32). On the T4 (fp16) it matches exactly on 90\% of prompts. The divergences come from floating-point differences between multi-token and single-token kernels, and occur equally for the baselines (83--87\%).
+
+\subsection{Overhead and latency}
+The controller costs 0.04\% of generation time on the CPU and 0.7\% on the T4. Speculative methods increase the time to first token, because the draft model must also process the prompt: 5.9\,s vs.\ 4.3\,s on the CPU, and 237\,ms vs.\ 139\,ms on the T4.
+
+%=====================================================================
+\section{Discussion and Limitations}
+%=====================================================================
+\textbf{Adaptation vs.\ a well-chosen constant.} Measured against the best fixed $k$ in hindsight, which is a strong reference, A-MTP loses 4--6\%. This gap comes mainly from exploration and probing. On the two model pairs we tested, $k{=}2$ happened to be a near-best constant everywhere. A-MTP is most useful when the right constant is not known in advance: a new device, a changing network, or memory that must be protected.
+
+\textbf{Hybrid.} Adding the entropy stop reduced throughput. With an already conservative cap, stopping on uncertain tokens removes useful drafts.
+
+\textbf{Scope.} We used one model family, two target sizes, small draft-to-target size ratios and a T4 whose draft cost is high relative to the target. Larger targets, quantised targets or optimised runtimes (CUDA graphs, llama.cpp) change $c_d/c_v$ and would likely give larger speedups. The CPU is a Kaggle VM limited to two threads rather than a physical phone or board. The network is emulated. The number of prompts per task is small (3--5), so the per-task numbers are indicative only. TTFT increases because the draft model must also process the prompt.
+
+\textbf{Memory signal.} In our settings, speculation adds little memory, so the gate's role is safety rather than speed. Its value grows with tree-based drafting, larger vocabularies or batched serving.
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+A-MTP chooses the speculation length of draft-based multi-token prediction from measured device costs, acceptance statistics and free memory, and can switch speculation off. On a CPU edge setting, a T4 GPU and an emulated edge--cloud link, it stayed within 6\% of the best fixed length of each setting without tuning. It outperformed two published adaptive schedules by 13--24\%, adapted its length to network delay, never speculated deeply under low memory, and preserved the target distribution. The measured staircase in CPU verification cost shows that such controllers should measure costs rather than assume them. Future work includes physical edge devices, quantised and larger targets, tree drafting and learned acceptance predictors combined with the cost table. Code and all raw results are available from the authors.
+
+\begin{thebibliography}{99}
+\bibitem{leviathan2023fast} Y.~Leviathan, M.~Kalman, and Y.~Matias, ``Fast inference from transformers via speculative decoding,'' in \emph{Proc. 40th Int. Conf. Machine Learning (ICML)}, PMLR, vol.~202, 2023, pp.~19274--19286.
+\bibitem{chen2023accelerating} C.~Chen, S.~Borgeaud, G.~Irving, J.-B.~Lespiau, L.~Sifre, and J.~Jumper, ``Accelerating large language model decoding with speculative sampling,'' arXiv:2302.01318, 2023.
+\bibitem{gloeckle2024mtp} F.~Gloeckle, B.~Youbi~Idrissi, B.~Rozi\`ere, D.~Lopez-Paz, and G.~Synnaeve, ``Better \& faster large language models via multi-token prediction,'' in \emph{Proc. 41st ICML}, PMLR, vol.~235, 2024, pp.~15706--15734.
+\bibitem{cai2024medusa} T.~Cai \emph{et al.}, ``Medusa: Simple LLM inference acceleration framework with multiple decoding heads,'' in \emph{Proc. 41st ICML}, PMLR, vol.~235, 2024, pp.~5209--5235.
+\bibitem{li2024eagle} Y.~Li \emph{et al.}, ``EAGLE: Speculative sampling requires rethinking feature uncertainty,'' in \emph{Proc. 41st ICML}, PMLR, vol.~235, 2024, pp.~28935--28948.
+\bibitem{deepseek2024v3} DeepSeek-AI, ``DeepSeek-V3 technical report,'' arXiv:2412.19437, 2024.
+\bibitem{huang2025specdecpp} K.~Huang, X.~Guo, and M.~Wang, ``SpecDec++: Boosting speculative decoding via adaptive candidate lengths,'' in \emph{Proc. Conf. Language Modeling (COLM)}, 2025.
+\bibitem{mamou2024disco} J.~Mamou \emph{et al.}, ``Dynamic speculation lookahead accelerates speculative decoding of large language models,'' arXiv:2405.04304, 2024.
+\bibitem{agrawal2024adaedl} S.~Agrawal, W.~Jeon, and M.~Lee, ``AdaEDL: Early draft stopping for speculative decoding of large language models via an entropy-based lower bound on token acceptance probability,'' in \emph{Proc. 4th NeurIPS Efficient Natural Language and Speech Processing Workshop}, PMLR, vol.~262, 2024, pp.~355--369.
+\bibitem{gante2023assisted} J.~Gante, ``Assisted generation: A new direction toward low-latency text generation,'' Hugging Face blog, 2023.
+\bibitem{xia2024unlocking} H.~Xia \emph{et al.}, ``Unlocking efficiency in large language model inference: A comprehensive survey of speculative decoding,'' in \emph{Findings of ACL}, 2024, pp.~7655--7671.
+\bibitem{xu2025edgellm} D.~Xu \emph{et al.}, ``EdgeLLM: Fast on-device LLM inference with speculative decoding,'' \emph{IEEE Trans. Mobile Computing}, vol.~24, no.~4, pp.~3256--3273, 2025.
+\bibitem{li2026flexspec} Y.~Li \emph{et al.}, ``FlexSpec: Frozen drafts meet evolving targets in edge-cloud collaborative LLM speculative decoding,'' arXiv:2601.00644, 2026.
+\bibitem{zhang2026picospec} Y.~Zhang, Z.~Gao, S.~Yue, J.~Li, and R.~Wang, ``PicoSpec: A pipelined collaborative speculative decoding framework for efficient edge-cloud LLM inference,'' arXiv:2603.19133, 2026.
+\bibitem{qwen2024qwen25} Qwen Team, ``Qwen2.5 technical report,'' arXiv:2412.15115, 2024.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,12 @@
+torch>=2.1
+transformers>=4.50,<5
+accelerate
+datasets
+numpy
+pandas
+scipy
+matplotlib
+psutil
+tqdm
+nvidia-ml-py
+# optional: bitsandbytes (7B 4-bit preset)

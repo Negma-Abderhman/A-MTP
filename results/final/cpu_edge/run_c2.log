@@ -1,0 +1,278 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795636013.720837     363 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{
+ "target": "Qwen/Qwen2.5-1.5B-Instruct",
+ "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cpu",
+ "dtype": "float32",
+ "load_4bit": false,
+ "target_params": 1543714304,
+ "draft_params": 494032768,
+ "shared_vocab": 151936,
+ "load_seconds": 10.5,
+ "transformers": "4.57.6",
+ "torch": "2.11.0+cu130",
+ "preset": "cpu_edge",
+ "args": {
+  "preset": "cpu_edge",
+  "target": null,
+  "draft": null,
+  "out": "/kaggle/working/amtp_cpu_v4_seed2027",
+  "scenarios": [
+   "memory",
+   "acceptance"
+  ],
+  "quick": false,
+  "prompt_set": "specbench",
+  "max_prompt_tokens": 768,
+  "repeats": 1,
+  "resume": true,
+  "n_per_domain": 2,
+  "max_new": 96,
+  "temperatures": [
+   0.0
+  ],
+  "fixed_ks": [
+   1,
+   2,
+   3,
+   4,
+   6,
+   8
+  ],
+  "k_max": 8,
+  "alpha": 0.3,
+  "tau_l": 0.4,
+  "tau_h": 0.7,
+  "adaedl_lambda0": 0.7,
+  "adaedl_lambdas": [
+   0.5,
+   0.7,
+   0.9
+  ],
+  "workload_prompt_lens": [
+   64,
+   512,
+   1536
+  ],
+  "workload_out_lens": [
+   64,
+   256,
+   512
+  ],
+  "m_safe_gb": null,
+  "pressure_period": 32,
+  "net_period": 32,
+  "fidelity_samples": 500,
+  "no_hf": true,
+  "threads": 2,
+  "seed": 2027
+ },
+ "python": "3.13.16",
+ "cpu": "x86_64",
+ "cpu_threads": 2,
+ "ram_gb": 31.3,
+ "gpu": null,
+ "gpu_mem_gb": null,
+ "energy_available": false,
+ "m_safe_gb": 2.0,
+ "started": "2026-11-25 19:46:59"
+}
+
+memory:   0%|          | 0/72 [00:00<?, ?it/s]
+memory:   1%|▏         | 1/72 [00:42<50:23, 42.59s/it]
+memory:   3%|▎         | 2/72 [01:29<52:45, 45.23s/it]
+memory:   4%|▍         | 3/72 [02:03<46:01, 40.02s/it]
+memory:   6%|▌         | 4/72 [02:34<41:23, 36.52s/it]
+memory:   7%|▋         | 5/72 [03:03<37:44, 33.79s/it]
+memory:   8%|▊         | 6/72 [03:40<38:17, 34.81s/it]
+memory:  10%|▉         | 7/72 [04:12<36:38, 33.82s/it]
+memory:  11%|█         | 8/72 [04:48<37:01, 34.72s/it]
+memory:  12%|█▎        | 9/72 [05:21<35:47, 34.09s/it]
+memory:  14%|█▍        | 10/72 [05:51<33:58, 32.88s/it]
+memory:  15%|█▌        | 11/72 [06:19<31:46, 31.26s/it]
+memory:  17%|█▋        | 12/72 [06:50<31:06, 31.11s/it]
+memory:  18%|█▊        | 13/72 [07:01<24:39, 25.07s/it]
+memory:  19%|█▉        | 14/72 [07:15<21:03, 21.78s/it]
+memory:  21%|██        | 15/72 [07:25<17:16, 18.18s/it]
+memory:  22%|██▏       | 16/72 [07:36<15:00, 16.07s/it]
+memory:  24%|██▎       | 17/72 [07:45<12:46, 13.94s/it]
+memory:  25%|██▌       | 18/72 [07:54<11:17, 12.55s/it]
+memory:  26%|██▋       | 19/72 [08:07<11:16, 12.76s/it]
+memory:  28%|██▊       | 20/72 [08:28<13:12, 15.24s/it]
+memory:  29%|██▉       | 21/72 [08:38<11:32, 13.59s/it]
+memory:  31%|███       | 22/72 [08:46<09:50, 11.81s/it]
+memory:  32%|███▏      | 23/72 [08:55<08:57, 10.97s/it]
+memory:  33%|███▎      | 24/72 [09:04<08:18, 10.39s/it]
+memory:  35%|███▍      | 25/72 [09:36<13:08, 16.77s/it]
+memory:  36%|███▌      | 26/72 [10:14<17:56, 23.40s/it]
+memory:  38%|███▊      | 27/72 [10:43<18:44, 25.00s/it]
+memory:  39%|███▉      | 28/72 [11:11<18:59, 25.89s/it]
+memory:  40%|████      | 29/72 [11:37<18:27, 25.76s/it]
+memory:  42%|████▏     | 30/72 [12:03<18:13, 26.04s/it]
+memory:  43%|████▎     | 31/72 [12:53<22:44, 33.29s/it]
+memory:  44%|████▍     | 32/72 [13:51<27:06, 40.67s/it]
+memory:  46%|████▌     | 33/72 [14:37<27:28, 42.28s/it]
+memory:  47%|████▋     | 34/72 [15:19<26:36, 42.00s/it]
+memory:  49%|████▊     | 35/72 [16:00<25:41, 41.65s/it]
+memory:  50%|█████     | 36/72 [16:41<24:59, 41.66s/it]
+memory:  51%|█████▏    | 37/72 [17:29<25:21, 43.48s/it]
+memory:  53%|█████▎    | 38/72 [18:41<29:27, 51.98s/it]
+memory:  54%|█████▍    | 39/72 [19:17<26:01, 47.33s/it]
+memory:  56%|█████▌    | 40/72 [19:51<23:02, 43.20s/it]
+memory:  57%|█████▋    | 41/72 [20:23<20:33, 39.80s/it]
+memory:  58%|█████▊    | 42/72 [20:59<19:19, 38.63s/it]
+memory:  60%|█████▉    | 43/72 [21:34<18:09, 37.58s/it]
+memory:  61%|██████    | 44/72 [22:13<17:48, 38.17s/it]
+memory:  62%|██████▎   | 45/72 [22:45<16:14, 36.08s/it]
+memory:  64%|██████▍   | 46/72 [23:14<14:49, 34.22s/it]
+memory:  65%|██████▌   | 47/72 [23:43<13:34, 32.56s/it]
+memory:  67%|██████▋   | 48/72 [24:12<12:38, 31.61s/it]
+memory:  68%|██████▊   | 49/72 [24:42<11:49, 30.84s/it]
+memory:  69%|██████▉   | 50/72 [25:11<11:08, 30.38s/it]
+memory:  71%|███████   | 51/72 [25:40<10:33, 30.15s/it]
+memory:  72%|███████▏  | 52/72 [26:09<09:55, 29.76s/it]
+memory:  74%|███████▎  | 53/72 [26:36<09:10, 28.98s/it]
+memory:  75%|███████▌  | 54/72 [27:05<08:39, 28.86s/it]
+memory:  76%|███████▋  | 55/72 [27:33<08:06, 28.62s/it]
+memory:  78%|███████▊  | 56/72 [28:05<07:52, 29.50s/it]
+memory:  79%|███████▉  | 57/72 [28:32<07:13, 28.92s/it]
+memory:  81%|████████  | 58/72 [29:00<06:39, 28.51s/it]
+memory:  82%|████████▏ | 59/72 [29:32<06:26, 29.70s/it]
+memory:  83%|████████▎ | 60/72 [30:03<06:00, 30.06s/it]
+memory:  85%|████████▍ | 61/72 [30:26<05:06, 27.83s/it]
+memory:  86%|████████▌ | 62/72 [30:50<04:26, 26.68s/it]
+memory:  88%|████████▊ | 63/72 [31:12<03:47, 25.27s/it]
+memory:  89%|████████▉ | 64/72 [31:36<03:18, 24.82s/it]
+memory:  90%|█████████ | 65/72 [31:57<02:47, 23.93s/it]
+memory:  92%|█████████▏| 66/72 [32:19<02:20, 23.33s/it]
+memory:  93%|█████████▎| 67/72 [32:40<01:52, 22.57s/it]
+memory:  94%|█████████▍| 68/72 [33:04<01:32, 23.06s/it]
+memory:  96%|█████████▌| 69/72 [33:25<01:06, 22.27s/it]
+memory:  97%|█████████▋| 70/72 [33:43<00:42, 21.15s/it]
+memory:  99%|█████████▊| 71/72 [34:02<00:20, 20.32s/it]
+memory: 100%|██████████| 72/72 [34:20<00:00, 19.77s/it]
+memory: 100%|██████████| 72/72 [34:20<00:00, 28.62s/it]
+[done] memory in 34.3 min
+
+acceptance ar T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance ar T=0.0:   8%|▊         | 1/12 [00:29<05:23, 29.40s/it]
+acceptance ar T=0.0:  17%|█▋        | 2/12 [00:39<02:58, 17.85s/it]
+acceptance ar T=0.0:  25%|██▌       | 3/12 [00:58<02:46, 18.52s/it]
+acceptance ar T=0.0:  33%|███▎      | 4/12 [01:27<03:01, 22.66s/it]
+acceptance ar T=0.0:  42%|████▏     | 5/12 [01:57<02:57, 25.37s/it]
+acceptance ar T=0.0:  50%|█████     | 6/12 [02:18<02:22, 23.73s/it]
+acceptance ar T=0.0:  58%|█████▊    | 7/12 [02:47<02:08, 25.62s/it]
+acceptance ar T=0.0:  67%|██████▋   | 8/12 [02:55<01:19, 19.90s/it]
+acceptance ar T=0.0:  75%|███████▌  | 9/12 [03:33<01:16, 25.51s/it]
+acceptance ar T=0.0:  83%|████████▎ | 10/12 [04:02<00:53, 26.56s/it]
+acceptance ar T=0.0:  92%|█████████▏| 11/12 [04:31<00:27, 27.36s/it]
+acceptance ar T=0.0: 100%|██████████| 12/12 [04:45<00:00, 23.40s/it]
+acceptance ar T=0.0: 100%|██████████| 12/12 [04:45<00:00, 23.80s/it]
+
+acceptance fixed:2 T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance fixed:2 T=0.0:   8%|▊         | 1/12 [00:22<04:06, 22.44s/it]
+acceptance fixed:2 T=0.0:  17%|█▋        | 2/12 [00:30<02:21, 14.19s/it]
+acceptance fixed:2 T=0.0:  25%|██▌       | 3/12 [00:49<02:25, 16.18s/it]
+acceptance fixed:2 T=0.0:  33%|███▎      | 4/12 [01:17<02:45, 20.72s/it]
+acceptance fixed:2 T=0.0:  42%|████▏     | 5/12 [01:38<02:25, 20.79s/it]
+acceptance fixed:2 T=0.0:  50%|█████     | 6/12 [01:59<02:05, 20.95s/it]
+acceptance fixed:2 T=0.0:  58%|█████▊    | 7/12 [02:21<01:46, 21.39s/it]
+acceptance fixed:2 T=0.0:  67%|██████▋   | 8/12 [02:29<01:08, 17.23s/it]
+acceptance fixed:2 T=0.0:  75%|███████▌  | 9/12 [03:03<01:07, 22.37s/it]
+acceptance fixed:2 T=0.0:  83%|████████▎ | 10/12 [03:25<00:44, 22.15s/it]
+acceptance fixed:2 T=0.0:  92%|█████████▏| 11/12 [03:45<00:21, 21.63s/it]
+acceptance fixed:2 T=0.0: 100%|██████████| 12/12 [04:03<00:00, 20.58s/it]
+acceptance fixed:2 T=0.0: 100%|██████████| 12/12 [04:03<00:00, 20.32s/it]
+
+acceptance fixed:4 T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance fixed:4 T=0.0:   8%|▊         | 1/12 [00:30<05:40, 30.98s/it]
+acceptance fixed:4 T=0.0:  17%|█▋        | 2/12 [00:42<03:13, 19.34s/it]
+acceptance fixed:4 T=0.0:  25%|██▌       | 3/12 [01:08<03:22, 22.55s/it]
+acceptance fixed:4 T=0.0:  33%|███▎      | 4/12 [01:51<04:04, 30.61s/it]
+acceptance fixed:4 T=0.0:  42%|████▏     | 5/12 [02:15<03:18, 28.39s/it]
+acceptance fixed:4 T=0.0:  50%|█████     | 6/12 [02:38<02:38, 26.37s/it]
+acceptance fixed:4 T=0.0:  58%|█████▊    | 7/12 [03:05<02:12, 26.49s/it]
+acceptance fixed:4 T=0.0:  67%|██████▋   | 8/12 [03:18<01:29, 22.26s/it]
+acceptance fixed:4 T=0.0:  75%|███████▌  | 9/12 [04:03<01:27, 29.32s/it]
+acceptance fixed:4 T=0.0:  83%|████████▎ | 10/12 [04:33<00:59, 29.63s/it]
+acceptance fixed:4 T=0.0:  92%|█████████▏| 11/12 [04:56<00:27, 27.73s/it]
+acceptance fixed:4 T=0.0: 100%|██████████| 12/12 [05:17<00:00, 25.57s/it]
+acceptance fixed:4 T=0.0: 100%|██████████| 12/12 [05:17<00:00, 26.46s/it]
+
+acceptance fixed:8 T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance fixed:8 T=0.0:   8%|▊         | 1/12 [00:40<07:25, 40.51s/it]
+acceptance fixed:8 T=0.0:  17%|█▋        | 2/12 [00:54<04:09, 24.97s/it]
+acceptance fixed:8 T=0.0:  25%|██▌       | 3/12 [01:28<04:20, 28.91s/it]
+acceptance fixed:8 T=0.0:  33%|███▎      | 4/12 [02:35<05:51, 43.98s/it]
+acceptance fixed:8 T=0.0:  42%|████▏     | 5/12 [02:59<04:19, 37.02s/it]
+acceptance fixed:8 T=0.0:  50%|█████     | 6/12 [03:24<03:15, 32.67s/it]
+acceptance fixed:8 T=0.0:  58%|█████▊    | 7/12 [03:55<02:41, 32.38s/it]
+acceptance fixed:8 T=0.0:  67%|██████▋   | 8/12 [04:16<01:54, 28.71s/it]
+acceptance fixed:8 T=0.0:  75%|███████▌  | 9/12 [05:09<01:48, 36.22s/it]
+acceptance fixed:8 T=0.0:  83%|████████▎ | 10/12 [05:44<01:11, 35.71s/it]
+acceptance fixed:8 T=0.0:  92%|█████████▏| 11/12 [06:11<00:33, 33.07s/it]
+acceptance fixed:8 T=0.0: 100%|██████████| 12/12 [06:35<00:00, 30.36s/it]
+acceptance fixed:8 T=0.0: 100%|██████████| 12/12 [06:35<00:00, 32.95s/it]
+
+acceptance adaedl T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance adaedl T=0.0:   8%|▊         | 1/12 [00:28<05:14, 28.62s/it]
+acceptance adaedl T=0.0:  17%|█▋        | 2/12 [00:38<02:56, 17.60s/it]
+acceptance adaedl T=0.0:  25%|██▌       | 3/12 [01:01<03:01, 20.20s/it]
+acceptance adaedl T=0.0:  33%|███▎      | 4/12 [01:33<03:17, 24.64s/it]
+acceptance adaedl T=0.0:  42%|████▏     | 5/12 [01:58<02:53, 24.75s/it]
+acceptance adaedl T=0.0:  50%|█████     | 6/12 [02:20<02:23, 23.91s/it]
+acceptance adaedl T=0.0:  58%|█████▊    | 7/12 [02:48<02:06, 25.37s/it]
+acceptance adaedl T=0.0:  67%|██████▋   | 8/12 [02:58<01:21, 20.39s/it]
+acceptance adaedl T=0.0:  75%|███████▌  | 9/12 [03:39<01:20, 26.79s/it]
+acceptance adaedl T=0.0:  83%|████████▎ | 10/12 [04:05<00:53, 26.70s/it]
+acceptance adaedl T=0.0:  92%|█████████▏| 11/12 [04:28<00:25, 25.55s/it]
+acceptance adaedl T=0.0: 100%|██████████| 12/12 [04:49<00:00, 24.14s/it]
+acceptance adaedl T=0.0: 100%|██████████| 12/12 [04:49<00:00, 24.15s/it]
+
+acceptance amtp T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance amtp T=0.0:   8%|▊         | 1/12 [00:31<05:47, 31.59s/it]
+acceptance amtp T=0.0:  17%|█▋        | 2/12 [00:45<03:32, 21.23s/it]
+acceptance amtp T=0.0:  25%|██▌       | 3/12 [01:11<03:30, 23.42s/it]
+acceptance amtp T=0.0:  33%|███▎      | 4/12 [01:43<03:33, 26.68s/it]
+acceptance amtp T=0.0:  42%|████▏     | 5/12 [02:07<03:01, 25.95s/it]
+acceptance amtp T=0.0:  50%|█████     | 6/12 [02:32<02:32, 25.38s/it]
+acceptance amtp T=0.0:  58%|█████▊    | 7/12 [03:04<02:17, 27.50s/it]
+acceptance amtp T=0.0:  67%|██████▋   | 8/12 [03:14<01:28, 22.21s/it]
+acceptance amtp T=0.0:  75%|███████▌  | 9/12 [03:59<01:27, 29.15s/it]
+acceptance amtp T=0.0:  83%|████████▎ | 10/12 [04:32<01:00, 30.40s/it]
+acceptance amtp T=0.0:  92%|█████████▏| 11/12 [04:59<00:29, 29.32s/it]
+acceptance amtp T=0.0: 100%|██████████| 12/12 [05:23<00:00, 27.77s/it]
+acceptance amtp T=0.0: 100%|██████████| 12/12 [05:23<00:00, 26.97s/it]
+
+acceptance amtp_lat T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance amtp_lat T=0.0:   8%|▊         | 1/12 [00:23<04:20, 23.67s/it]
+acceptance amtp_lat T=0.0:  17%|█▋        | 2/12 [00:32<02:28, 14.80s/it]
+acceptance amtp_lat T=0.0:  25%|██▌       | 3/12 [00:52<02:34, 17.18s/it]
+acceptance amtp_lat T=0.0:  33%|███▎      | 4/12 [01:18<02:47, 20.91s/it]
+acceptance amtp_lat T=0.0:  42%|████▏     | 5/12 [01:40<02:27, 21.06s/it]
+acceptance amtp_lat T=0.0:  50%|█████     | 6/12 [02:02<02:08, 21.35s/it]
+acceptance amtp_lat T=0.0:  58%|█████▊    | 7/12 [02:24<01:48, 21.73s/it]
+acceptance amtp_lat T=0.0:  67%|██████▋   | 8/12 [02:32<01:09, 17.39s/it]
+acceptance amtp_lat T=0.0:  75%|███████▌  | 9/12 [03:08<01:09, 23.15s/it]
+acceptance amtp_lat T=0.0:  83%|████████▎ | 10/12 [03:30<00:45, 22.75s/it]
+acceptance amtp_lat T=0.0:  92%|█████████▏| 11/12 [03:51<00:22, 22.16s/it]
+acceptance amtp_lat T=0.0: 100%|██████████| 12/12 [04:10<00:00, 21.12s/it]
+acceptance amtp_lat T=0.0: 100%|██████████| 12/12 [04:10<00:00, 20.83s/it]
+
+acceptance amtp_hybrid T=0.0:   0%|          | 0/12 [00:00<?, ?it/s]
+acceptance amtp_hybrid T=0.0:   8%|▊         | 1/12 [00:32<05:55, 32.35s/it]
+acceptance amtp_hybrid T=0.0:  17%|█▋        | 2/12 [00:42<03:13, 19.34s/it]
+acceptance amtp_hybrid T=0.0:  25%|██▌       | 3/12 [01:04<03:05, 20.57s/it]
+acceptance amtp_hybrid T=0.0:  33%|███▎      | 4/12 [01:35<03:16, 24.61s/it]
+acceptance amtp_hybrid T=0.0:  42%|████▏     | 5/12 [02:06<03:09, 27.03s/it]
+acceptance amtp_hybrid T=0.0:  50%|█████     | 6/12 [02:29<02:33, 25.65s/it]
+acceptance amtp_hybrid T=0.0:  58%|█████▊    | 7/12 [02:56<02:09, 25.87s/it]
+acceptance amtp_hybrid T=0.0:  67%|██████▋   | 8/12 [03:03<01:20, 20.16s/it]
+acceptance amtp_hybrid T=0.0:  75%|███████▌  | 9/12 [03:41<01:16, 25.46s/it]
+acceptance amtp_hybrid T=0.0:  83%|████████▎ | 10/12 [04:04<00:49, 24.81s/it]
+acceptance amtp_hybrid T=0.0:  92%|█████████▏| 11/12 [04:26<00:24, 24.02s/it]
+acceptance amtp_hybrid T=0.0: 100%|██████████| 12/12 [04:45<00:00, 22.59s/it]
+acceptance amtp_hybrid T=0.0: 100%|██████████| 12/12 [04:45<00:00, 23.83s/it]
+[done] acceptance in 39.9 min
+all done in 74.2 min -> /kaggle/working/amtp_cpu_v4_seed2027/

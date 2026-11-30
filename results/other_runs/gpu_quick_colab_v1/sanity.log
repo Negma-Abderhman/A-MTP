@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795554019.738561    6899 cpu_feature_guard.cc:227] This TensorFlow binary is optimized to use available CPU instructions in performance-critical operations.
+To enable the following instructions: AVX2 AVX512F FMA, in other operations, rebuild TensorFlow with the appropriate compiler flags.
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795554022.859151    6899 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+[1] TV(spec, p) = 0.0043 (sampling noise ~0.01), TV(p, q) = 0.874
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [01:36<01:36, 96.16s/it]Fetching 2 files: 100%|██████████| 2/2 [01:36<00:00, 48.08s/it]
+Loading checkpoint shards:   0%|          | 0/2 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 1/2 [00:16<00:16, 16.60s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:25<00:00, 12.31s/it]Loading checkpoint shards: 100%|██████████| 2/2 [00:25<00:00, 12.96s/it]
+[2] fixed:4   greedy agreement with AR: 64/64 tokens, acc=0.51, 18.1 vs AR 7.9 tok/s
+[2] adaedl    greedy agreement with AR: 64/64 tokens, acc=0.34, 13.8 vs AR 7.9 tok/s
+[2] amtp      greedy agreement with AR: 64/64 tokens, acc=0.72, 17.5 vs AR 7.9 tok/s
+[2] amtp_lat  greedy agreement with AR: 64/64 tokens, acc=0.72, 18.5 vs AR 7.9 tok/s
+[2] amtp_hybrid greedy agreement with AR: 64/64 tokens, acc=0.72, 20.8 vs AR 7.9 tok/s
+[2] fixed:4   greedy agreement with AR: 64/64 tokens, acc=0.34, 12.9 vs AR 25.7 tok/s
+[2] adaedl    greedy agreement with AR: 64/64 tokens, acc=0.21, 9.9 vs AR 25.7 tok/s
+[2] amtp      greedy agreement with AR: 64/64 tokens, acc=0.44, 17.9 vs AR 25.7 tok/s
+[2] amtp_lat  greedy agreement with AR: 64/64 tokens, acc=0.53, 15.0 vs AR 25.7 tok/s
+[2] amtp_hybrid greedy agreement with AR: 64/64 tokens, acc=0.55, 16.8 vs AR 25.7 tok/s
+    AR text: The sky appears blue because of a phenomenon called Rayleigh scattering. Sunlight enters the Earth's atmosphere and collides with molecules and small particles in the air. Shorter wavelength light, su
+[3] draft == target acceptance: 1.000
+[4] KV rollback max |logit diff| = 0.1074
+ALL CHECKS PASSED {'target': 'Qwen/Qwen2.5-3B-Instruct', 'draft': 'Qwen/Qwen2.5-0.5B-Instruct', 'device': 'cuda', 'dtype': 'float16', 'load_4bit': False, 'target_params': 3085938688, 'draft_params': 494032768, 'shared_vocab': 151936, 'load_seconds': 151.0, 'transformers': '4.57.6', 'torch': '2.14.1+cu130'}

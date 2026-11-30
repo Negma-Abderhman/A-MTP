@@ -1,0 +1,156 @@
+{
+ "env": {
+  "target": "Qwen/Qwen2.5-3B-Instruct",
+  "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "dtype": "float16",
+  "load_4bit": false,
+  "target_params": 3085938688,
+  "draft_params": 494032768,
+  "shared_vocab": 151936,
+  "load_seconds": 14.1,
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130",
+  "preset": "t4",
+  "python": "3.13.16",
+  "cpu": "x86_64",
+  "cpu_threads": 2,
+  "ram_gb": 31.3,
+  "gpu": "Tesla T4",
+  "gpu_mem_gb": 14.6,
+  "energy_available": true,
+  "m_safe_gb": 1.0,
+  "started": "2026-11-30 13:02:55"
+ },
+ "memory": {
+  "fixed_k4": {
+   "tps": 18.496761524817934,
+   "acc": 0.5351895205260788,
+   "k_pressure": 3.9274193548387095,
+   "k_free": 4.0,
+   "violations": 243,
+   "pressure_rounds": 248,
+   "total_rounds": 577,
+   "overhead_frac": 0.0025539142676131808
+  },
+  "fixed_k8": {
+   "tps": 14.26284607575409,
+   "acc": 0.39320826563539857,
+   "k_pressure": 7.651515151515151,
+   "k_free": 8.0,
+   "violations": 195,
+   "pressure_rounds": 198,
+   "total_rounds": 467,
+   "overhead_frac": 0.0015932233310286632
+  },
+  "adaedl": {
+   "tps": 18.451571360187234,
+   "acc": 0.7396362672267166,
+   "k_pressure": 1.9037267080745341,
+   "k_free": 1.8353808353808354,
+   "violations": 317,
+   "pressure_rounds": 322,
+   "total_rounds": 729,
+   "overhead_frac": 0.0032032881738751286
+  },
+  "amtp": {
+   "tps": 21.57057754552881,
+   "acc": 0.6353384735966199,
+   "k_pressure": 1.0,
+   "k_free": 2.3089622641509435,
+   "violations": 0,
+   "pressure_rounds": 425,
+   "total_rounds": 849,
+   "overhead_frac": 0.004457517990868381
+  },
+  "amtp_lat": {
+   "tps": 21.663025355106118,
+   "acc": 0.6653154292191661,
+   "k_pressure": 0.43782837127845886,
+   "k_free": 0.615727002967359,
+   "violations": 0,
+   "pressure_rounds": 571,
+   "total_rounds": 1245,
+   "overhead_frac": 0.007457995685727029
+  },
+  "amtp_hybrid": {
+   "tps": 21.350889939484972,
+   "acc": 0.7163065474650265,
+   "k_pressure": 0.34098360655737703,
+   "k_free": 0.4068965517241379,
+   "violations": 0,
+   "pressure_rounds": 610,
+   "total_rounds": 1335,
+   "overhead_frac": 0.007927189264822195
+  }
+ },
+ "acceptance": {
+  "T=0.0": {
+   "ar": {
+    "stream_tps": 22.089864818241338,
+    "stream_speedup": 1.0,
+    "acc": null
+   },
+   "fixed_k2": {
+    "stream_tps": 21.68173299806,
+    "stream_speedup": 0.9815240236398227,
+    "acc": 0.6725674440752459
+   },
+   "fixed_k4": {
+    "stream_tps": 18.16501759380771,
+    "stream_speedup": 0.822323619599855,
+    "acc": 0.5351895205260789
+   },
+   "fixed_k8": {
+    "stream_tps": 13.203872568894578,
+    "stream_speedup": 0.5977344215339472,
+    "acc": 0.39320826563539857
+   },
+   "adaedl": {
+    "stream_tps": 17.97576650625422,
+    "stream_speedup": 0.8137562929497973,
+    "acc": 0.7576731239083355
+   },
+   "amtp": {
+    "stream_tps": 18.427223472869915,
+    "stream_speedup": 0.8341935826448837,
+    "acc": 0.5131496047678534
+   },
+   "amtp_lat": {
+    "stream_tps": 21.348864786778403,
+    "stream_speedup": 0.9664552029829068,
+    "acc": 0.6918790375740212
+   },
+   "amtp_hybrid": {
+    "stream_tps": 20.707961994779858,
+    "stream_speedup": 0.9374417709283429,
+    "acc": 0.7627101474366933
+   }
+  }
+ },
+ "workload_speedup": {
+  "fixed_k4|64|64": 0.6963565894237351,
+  "fixed_k4|64|256": 0.690746310501796,
+  "fixed_k4|512|64": 0.6546876447323309,
+  "fixed_k4|512|256": 0.6259234238301208,
+  "fixed_k4|1536|64": 0.6413206468826808,
+  "fixed_k4|1536|256": 0.6475595758032374,
+  "adaedl|64|64": 0.7554509399948215,
+  "adaedl|64|256": 0.7167933203634334,
+  "adaedl|512|64": 0.7002060451145106,
+  "adaedl|512|256": 0.7013184900182998,
+  "adaedl|1536|64": 0.7012986331554625,
+  "adaedl|1536|256": 0.708466770798028,
+  "amtp|64|64": 0.7953519414833513,
+  "amtp|64|256": 0.8159582888970022,
+  "amtp|512|64": 0.8334983188956708,
+  "amtp|512|256": 0.8154511530048822,
+  "amtp|1536|64": 0.8113555623097043,
+  "amtp|1536|256": 0.8274712339851176,
+  "amtp_lat|64|64": 0.8989198853105927,
+  "amtp_lat|64|256": 0.9160601092697447,
+  "amtp_lat|512|64": 0.8
+
+Tables -> /kaggle/working/amtp_gpu_v4_seed2027_g3/report/tables
+Figures -> /kaggle/working/amtp_gpu_v4_seed2027_g3/report/figs
+Summary -> /kaggle/working/amtp_gpu_v4_seed2027_g3/report/summary.json

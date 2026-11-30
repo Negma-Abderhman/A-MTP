@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Ablation of the controller's input signals under the memory-pressure protocol of Table~\ref{tab:memory}.}
+\label{tab:ablation}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{CPU edge} & \multicolumn{2}{c}{T4 GPU} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Signals & Tok/s & Unsafe & Tok/s & Unsafe \\
+\midrule
+Acceptance only & 2.64 & 22/41 & 19.3 & 196/255 \\
+Memory only & 2.40 & 0/61 & 17.4 & 0/413 \\
+Acceptance + memory & 2.79 & 0/63 & 20.8 & 0/425 \\
++ latency, no AR fallback & 3.13 & 0/66 & 21.4 & 0/446 \\
++ latency (full A-MTP) & 3.09 & 0/74 & 21.0 & 0/581 \\
++ entropy stop (hybrid) & 2.79 & 0/97 & 20.9 & 0/559 \\
+Fixed $k{=}4$ (reference) & 2.49 & 37/37 & 18.1 & 243/248 \\
+\bottomrule
+\end{tabular}
+\end{table}

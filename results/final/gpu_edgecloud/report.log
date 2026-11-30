@@ -1,0 +1,171 @@
+{
+ "env": {
+  "target": "Qwen/Qwen2.5-3B-Instruct",
+  "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+  "device": "cuda",
+  "dtype": "float16",
+  "load_4bit": false,
+  "target_params": 3085938688,
+  "draft_params": 494032768,
+  "shared_vocab": 151936,
+  "load_seconds": 13.9,
+  "transformers": "4.57.6",
+  "torch": "2.11.0+cu130",
+  "preset": "t4",
+  "python": "3.13.16",
+  "cpu": "x86_64",
+  "cpu_threads": 2,
+  "ram_gb": 31.3,
+  "gpu": "Tesla T4",
+  "gpu_mem_gb": 14.6,
+  "energy_available": true,
+  "m_safe_gb": 1.0,
+  "started": "2026-11-30 13:54:45"
+ },
+ "edgecloud": {
+  "ar|rtt20": {
+   "tps": 21.636159941265337,
+   "calls_per_tok": 1.0,
+   "mean_k": NaN
+  },
+  "ar|rtt50": {
+   "tps": 21.494461766598562,
+   "calls_per_tok": 1.0,
+   "mean_k": NaN
+  },
+  "ar|rtt100": {
+   "tps": 21.055958376824908,
+   "calls_per_tok": 1.0,
+   "mean_k": NaN
+  },
+  "ar|varying": {
+   "tps": 21.656337957387183,
+   "calls_per_tok": 1.0,
+   "mean_k": NaN
+  },
+  "fixed_k1|rtt20": {
+   "tps": 18.61994407142082,
+   "calls_per_tok": 0.564482484661845,
+   "mean_k": 1.0
+  },
+  "fixed_k1|rtt50": {
+   "tps": 14.139349753643687,
+   "calls_per_tok": 0.564482484661845,
+   "mean_k": 1.0
+  },
+  "fixed_k1|rtt100": {
+   "tps": 10.124061468616903,
+   "calls_per_tok": 0.564482484661845,
+   "mean_k": 1.0
+  },
+  "fixed_k1|varying": {
+   "tps": 14.962551634089786,
+   "calls_per_tok": 0.564482484661845,
+   "mean_k": 1.0
+  },
+  "fixed_k2|rtt20": {
+   "tps": 18.659272832216434,
+   "calls_per_tok": 0.43211981890382933,
+   "mean_k": 1.9969395777178798
+  },
+  "fixed_k2|rtt50": {
+   "tps": 14.96414364172655,
+   "calls_per_tok": 0.43211981890382933,
+   "mean_k": 1.9969395777178798
+  },
+  "fixed_k2|rtt100": {
+   "tps": 11.314179768921639,
+   "calls_per_tok": 0.43211981890382933,
+   "mean_k": 1.9969395777178798
+  },
+  "fixed_k2|varying": {
+   "tps": 15.645197411941565,
+   "calls_per_tok": 0.43211981890382933,
+   "mean_k": 1.9969395777178798
+  },
+  "fixed_k4|rtt20": {
+   "tps": 16.874924071785557,
+   "calls_per_tok": 0.3324554880472668,
+   "mean_k": 3.9846939599483204
+  },
+  "fixed_k4|rtt50": {
+   "tps": 14.471110324738698,
+   "calls_per_tok": 0.3324554880472668,
+   "mean_k": 3.9846939599483204
+  },
+  "fixed_k4|rtt100": {
+   "tps": 11.736080069249171,
+   "calls_per_tok": 0.3324554880472668,
+   "mean_k": 3.9846939599483204
+  },
+  "fixed_k4|varying": {
+   "tps": 14.85536171101325,
+   "calls_per_tok": 0.3324554880472668,
+   "mean_k": 3.9846939599483204
+  },
+  "fixed_k8|rtt20": {
+   "tps": 13.580240346504413,
+   "calls_per_tok": 0.2701099826294067,
+   "mean_k": 7.904603324915826
+  },
+  "fixed_k8|rtt50": {
+   "tps": 12.341140769110675,
+   "calls_per_tok": 0.2701099826294067,
+   "mean_k": 7.904603324915826
+  },
+  "fixed_k8|rtt100": {
+   "tps": 10.777355215230209,
+   "calls_per_tok": 0.2701099826294067,
+   "mean_k": 7.904603324915826
+  },
+  "fixed_k8|varying": {
+   "tps": 12.60230715720098,
+   "calls_per_tok": 0.2701099826294067,
+   "mean_k": 7.904603324915826
+  },
+  "adaedl|rtt20": {
+   "tps": 16.07903047930963,
+   "calls_per_tok": 0.406541366935325,
+   "mean_k": 2.2147571309717535
+  },
+  "adaedl|rtt50": {
+   "tps": 13.576763683963925,
+   "calls_per_tok": 0.406541366935325,
+   "mean_k": 2.2147571309717535
+  },
+  "adaedl|rtt100": {
+   "tps": 10.70442571004579,
+   "calls_per_tok": 0.406541366935325,
+   "mean_k": 2.2147571309717535
+  },
+  "adaedl|varying": {
+   "tps": 13.955009762418884,
+   "calls_per_tok": 0.406541366935325,
+   "mean_k": 2.2147571309717535
+  },
+  "amtp|rtt20": {
+   "tps": 17.318417089892414,
+   "calls_per_tok": 0.3818708112479467,
+   "mean_k": 3.200163292168543
+  },
+  "amtp|rtt50": {
+   "tps": 14.504306216142517,
+   "calls_per_tok": 0.3818708112479467,
+   "mean_k": 3.200163292168543
+  },
+  "amtp|rtt100": {
+   "tps": 11.617000447983527,
+   "calls_per_tok": 0.3818708112479467,
+   "mean_k": 3.200163292168543
+  },
+  "amtp|varying": {
+   "tps": 15.415859287471596,
+   "calls_per_tok": 0.3818708112479467,
+   "mean_k": 3.200163292168543
+  },
+  "amtp_lat|rtt20": {
+   "tps": 17.880035577250
+
+Tables -> /kaggle/working/amtp_gpu_v4_seed2027_g4/report/tables
+Figures -> /kaggle/working/amtp_gpu_v4_seed2027_g4/report/figs
+Summary -> /kaggle/working/amtp_gpu_v4_seed2027_g4/report/summary.json

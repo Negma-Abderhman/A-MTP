@@ -1,0 +1,175 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795605996.525811     338 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{
+ "target": "Qwen/Qwen2.5-1.5B-Instruct",
+ "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cpu",
+ "dtype": "float32",
+ "load_4bit": false,
+ "target_params": 1543714304,
+ "draft_params": 494032768,
+ "shared_vocab": 151936,
+ "load_seconds": 26.8,
+ "transformers": "4.57.6",
+ "torch": "2.11.0+cu130",
+ "preset": "cpu_edge",
+ "args": {
+  "preset": "cpu_edge",
+  "target": null,
+  "draft": null,
+  "out": "/kaggle/working/amtp_cpu",
+  "scenarios": [
+   "workload",
+   "ablation"
+  ],
+  "quick": true,
+  "prompt_set": "specbench",
+  "max_prompt_tokens": 768,
+  "repeats": 1,
+  "resume": true,
+  "n_per_domain": 1,
+  "max_new": 96,
+  "temperatures": [
+   0.0
+  ],
+  "fixed_ks": [
+   2,
+   4,
+   6,
+   8
+  ],
+  "k_max": 8,
+  "alpha": 0.3,
+  "tau_l": 0.4,
+  "tau_h": 0.7,
+  "adaedl_lambda0": 0.7,
+  "adaedl_lambdas": [
+   0.5,
+   0.7,
+   0.9
+  ],
+  "workload_prompt_lens": [
+   64,
+   512
+  ],
+  "workload_out_lens": [
+   64,
+   128
+  ],
+  "m_safe_gb": null,
+  "pressure_period": 32,
+  "net_period": 32,
+  "fidelity_samples": 200,
+  "no_hf": true,
+  "threads": 2,
+  "seed": 1234
+ },
+ "python": "3.13.16",
+ "cpu": "x86_64",
+ "cpu_threads": 2,
+ "ram_gb": 31.3,
+ "gpu": null,
+ "gpu_mem_gb": null,
+ "energy_available": false,
+ "m_safe_gb": 2.0,
+ "started": "2026-11-25 11:26:55"
+}
+
+workload:   0%|          | 0/48 [00:00<?, ?it/s]
+workload:   2%|▏         | 1/48 [00:20<15:43, 20.08s/it]
+workload:   4%|▍         | 2/48 [00:49<19:45, 25.78s/it]
+workload:   6%|▋         | 3/48 [01:11<17:54, 23.88s/it]
+workload:   8%|▊         | 4/48 [01:31<16:18, 22.23s/it]
+workload:  10%|█         | 5/48 [01:53<15:55, 22.22s/it]
+workload:  12%|█▎        | 6/48 [02:15<15:36, 22.29s/it]
+workload:  15%|█▍        | 7/48 [02:36<14:46, 21.63s/it]
+workload:  17%|█▋        | 8/48 [02:59<14:42, 22.05s/it]
+workload:  19%|█▉        | 9/48 [03:19<14:01, 21.57s/it]
+workload:  21%|██        | 10/48 [03:41<13:42, 21.66s/it]
+workload:  23%|██▎       | 11/48 [03:58<12:31, 20.31s/it]
+workload:  25%|██▌       | 12/48 [04:20<12:29, 20.82s/it]
+workload:  27%|██▋       | 13/48 [04:59<15:16, 26.18s/it]
+workload:  29%|██▉       | 14/48 [05:54<19:51, 35.04s/it]
+workload:  31%|███▏      | 15/48 [06:35<20:16, 36.85s/it]
+workload:  33%|███▎      | 16/48 [07:17<20:26, 38.33s/it]
+workload:  35%|███▌      | 17/48 [07:58<20:17, 39.28s/it]
+workload:  38%|███▊      | 18/48 [08:40<20:00, 40.01s/it]
+workload:  40%|███▉      | 19/48 [09:19<19:09, 39.64s/it]
+workload:  42%|████▏     | 20/48 [10:07<19:44, 42.32s/it]
+workload:  44%|████▍     | 21/48 [10:48<18:51, 41.92s/it]
+workload:  46%|████▌     | 22/48 [11:35<18:45, 43.27s/it]
+workload:  48%|████▊     | 23/48 [12:09<16:54, 40.58s/it]
+workload:  50%|█████     | 24/48 [12:50<16:17, 40.74s/it]
+workload:  52%|█████▏    | 25/48 [13:17<14:00, 36.56s/it]
+workload:  54%|█████▍    | 26/48 [13:55<13:31, 36.87s/it]
+workload:  56%|█████▋    | 27/48 [14:27<12:25, 35.48s/it]
+workload:  58%|█████▊    | 28/48 [14:59<11:31, 34.57s/it]
+workload:  60%|██████    | 29/48 [15:27<10:16, 32.44s/it]
+workload:  62%|██████▎   | 30/48 [15:55<09:21, 31.20s/it]
+workload:  65%|██████▍   | 31/48 [16:22<08:26, 29.77s/it]
+workload:  67%|██████▋   | 32/48 [16:47<07:37, 28.59s/it]
+workload:  69%|██████▉   | 33/48 [17:12<06:51, 27.44s/it]
+workload:  71%|███████   | 34/48 [17:36<06:10, 26.45s/it]
+workload:  73%|███████▎  | 35/48 [18:03<05:42, 26.38s/it]
+workload:  75%|███████▌  | 36/48 [18:29<05:15, 26.28s/it]
+workload:  77%|███████▋  | 37/48 [19:14<05:52, 32.07s/it]
+workload:  79%|███████▉  | 38/48 [20:22<07:09, 42.91s/it]
+workload:  81%|████████▏ | 39/48 [21:17<06:56, 46.29s/it]
+workload:  83%|████████▎ | 40/48 [22:10<06:26, 48.37s/it]
+workload:  85%|████████▌ | 41/48 [22:58<05:38, 48.34s/it]
+workload:  88%|████████▊ | 42/48 [23:45<04:47, 47.84s/it]
+workload:  90%|████████▉ | 43/48 [24:30<03:56, 47.21s/it]
+workload:  92%|█████████▏| 44/48 [25:16<03:07, 46.78s/it]
+workload:  94%|█████████▍| 45/48 [25:59<02:16, 45.61s/it]
+workload:  96%|█████████▌| 46/48 [26:47<01:32, 46.42s/it]
+workload:  98%|█████████▊| 47/48 [27:29<00:44, 44.99s/it]
+workload: 100%|██████████| 48/48 [28:11<00:00, 44.09s/it]
+workload: 100%|██████████| 48/48 [28:11<00:00, 35.24s/it]
+[done] workload in 28.3 min
+
+ablation:   0%|          | 0/42 [00:00<?, ?it/s]
+ablation:   2%|▏         | 1/42 [00:37<25:36, 37.47s/it]
+ablation:   5%|▍         | 2/42 [01:13<24:21, 36.53s/it]
+ablation:   7%|▋         | 3/42 [01:44<22:04, 33.97s/it]
+ablation:  10%|▉         | 4/42 [02:15<20:48, 32.85s/it]
+ablation:  12%|█▏        | 5/42 [02:44<19:19, 31.34s/it]
+ablation:  14%|█▍        | 6/42 [03:11<17:54, 29.86s/it]
+ablation:  17%|█▋        | 7/42 [03:38<17:01, 29.19s/it]
+ablation:  19%|█▉        | 8/42 [03:47<12:50, 22.67s/it]
+ablation:  21%|██▏       | 9/42 [03:53<09:30, 17.29s/it]
+ablation:  24%|██▍       | 10/42 [04:01<07:49, 14.68s/it]
+ablation:  26%|██▌       | 11/42 [04:07<06:07, 11.87s/it]
+ablation:  29%|██▊       | 12/42 [04:12<04:58,  9.94s/it]
+ablation:  31%|███       | 13/42 [04:18<04:12,  8.72s/it]
+ablation:  33%|███▎      | 14/42 [04:25<03:44,  8.02s/it]
+ablation:  36%|███▌      | 15/42 [05:14<09:10, 20.38s/it]
+ablation:  38%|███▊      | 16/42 [06:04<12:46, 29.48s/it]
+ablation:  40%|████      | 17/42 [06:51<14:26, 34.65s/it]
+ablation:  43%|████▎     | 18/42 [07:34<14:51, 37.16s/it]
+ablation:  45%|████▌     | 19/42 [08:15<14:44, 38.44s/it]
+ablation:  48%|████▊     | 20/42 [08:57<14:23, 39.27s/it]
+ablation:  50%|█████     | 21/42 [09:37<13:51, 39.57s/it]
+ablation:  52%|█████▏    | 22/42 [10:04<11:57, 35.90s/it]
+ablation:  55%|█████▍    | 23/42 [10:32<10:33, 33.34s/it]
+ablation:  57%|█████▋    | 24/42 [10:57<09:15, 30.84s/it]
+ablation:  60%|█████▉    | 25/42 [11:19<07:58, 28.15s/it]
+ablation:  62%|██████▏   | 26/42 [11:40<06:59, 26.24s/it]
+ablation:  64%|██████▍   | 27/42 [12:02<06:12, 24.85s/it]
+ablation:  67%|██████▋   | 28/42 [12:28<05:54, 25.36s/it]
+ablation:  69%|██████▉   | 29/42 [13:00<05:52, 27.14s/it]
+ablation:  71%|███████▏  | 30/42 [13:34<05:52, 29.41s/it]
+ablation:  74%|███████▍  | 31/42 [14:04<05:22, 29.32s/it]
+ablation:  76%|███████▌  | 32/42 [14:32<04:50, 29.03s/it]
+ablation:  79%|███████▊  | 33/42 [14:59<04:16, 28.52s/it]
+ablation:  81%|████████  | 34/42 [15:27<03:45, 28.22s/it]
+ablation:  83%|████████▎ | 35/42 [15:54<03:16, 28.05s/it]
+ablation:  86%|████████▌ | 36/42 [16:15<02:35, 25.86s/it]
+ablation:  88%|████████▊ | 37/42 [16:34<01:58, 23.64s/it]
+ablation:  90%|█████████ | 38/42 [16:53<01:29, 22.45s/it]
+ablation:  93%|█████████▎| 39/42 [17:12<01:03, 21.27s/it]
+ablation:  95%|█████████▌| 40/42 [17:30<00:40, 20.44s/it]
+ablation:  98%|█████████▊| 41/42 [17:49<00:19, 19.91s/it]
+ablation: 100%|██████████| 42/42 [18:07<00:00, 19.41s/it]
+ablation: 100%|██████████| 42/42 [18:07<00:00, 25.90s/it]
+[done] ablation in 18.1 min
+all done in 46.4 min -> /kaggle/working/amtp_cpu/

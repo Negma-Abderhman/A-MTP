@@ -1,0 +1,21 @@
+\begin{table}[t]
+\centering
+\caption{Paired comparison of A-MTP (acc.+mem.+lat.) with each baseline: mean per-prompt throughput ratio, prompts on which A-MTP is faster, and two-sided Wilcoxon signed-rank $p$-value. Baselines marked ``best'' were selected in hindsight, which favours them.}
+\label{tab:sig}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{llccc}
+\toprule
+Setting & Baseline & Ratio & Wins & $p$ \\
+\midrule
+CPU ($T{=}0$) & Fixed $k{=}2$ (best) & 0.960 & 3/18 & 0.002 \\
+CPU ($T{=}0$) & AdaEDL ($\lambda_0{=}0.7$, best) & 1.134 & 17/18 & 1.4e-4 \\
+T4 ($T{=}0$) & Fixed $k{=}1$ (best) & 0.946 & 3/30 & 6.1e-4 \\
+T4 ($T{=}0$) & AdaEDL ($\lambda_0{=}0.5$, best) & 1.187 & 29/30 & 1.9e-8 \\
+T4 ($T{=}0$) & HF assisted & 1.155 & 27/30 & 9.2e-6 \\
+T4 ($T{=}1$) & Fixed $k{=}1$ (best) & 0.945 & 5/30 & 9.9e-5 \\
+T4 ($T{=}1$) & AdaEDL ($\lambda_0{=}0.7$, best) & 1.244 & 25/30 & 4.7e-7 \\
+T4 ($T{=}1$) & HF assisted & 1.178 & 27/30 & 1.0e-6 \\
+\bottomrule
+\end{tabular}
+\end{table}

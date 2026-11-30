@@ -1,0 +1,17 @@
+\begin{table}[t]
+\centering
+\caption{Monte-Carlo test of the verification routine on real Qwen2.5 distributions ($T{=}1$, 8,000 draws per prefix): total-variation distance of the emitted token's empirical distribution from the target distribution $p$ (TV(spec,\,$p$)), compared with direct sampling from $p$ (TV(direct,\,$p$)), and the $\chi^2$ goodness-of-fit $p$-value.}
+\label{tab:fidelity}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{lcccc}
+\toprule
+ & TV$(p,q)$ & TV(spec,\,$p$) & TV(direct,\,$p$) & $\chi^2$ $p$ \\
+\midrule
+Prefix 1 & 0.005 & 0.0010 & 0.0021 & 0.119 \\
+Prefix 2 & 0.206 & 0.0171 & 0.0143 & 0.440 \\
+Prefix 3 & 0.000 & 0.0001 & 0.0001 & 0.847 \\
+Prefix 4 & 0.000 & 0.0004 & 0.0004 & 0.593 \\
+\bottomrule
+\end{tabular}
+\end{table}

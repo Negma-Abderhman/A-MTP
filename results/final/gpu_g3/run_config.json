@@ -1,0 +1,16 @@
+{
+ "preset": "t4",
+ "target": null,
+ "draft": null,
+ "seed": 2027,
+ "prompt_set": "specbench",
+ "max_new": 128,
+ "max_prompt_tokens": 1536,
+ "k_max": 8,
+ "alpha": 0.3,
+ "tau_l": 0.4,
+ "tau_h": 0.7,
+ "adaedl_lambda0": 0.7,
+ "threads": null,
+ "code_version": "4.0"
+}

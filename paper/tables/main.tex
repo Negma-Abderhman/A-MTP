@@ -1,0 +1,24 @@
+\begin{table*}[t]
+\centering
+\caption{Main results on Spec-Bench (six tasks). Speedup is the mean per-prompt throughput ratio to autoregressive decoding with its 95\% confidence interval; $\bar k$ is the mean speculation length per round ($k{=}0$ rounds included). CPU: 18 prompts, greedy. T4: 30 prompts per temperature. Superscripts give the AdaEDL initial threshold that was best in hindsight.}
+\label{tab:main}
+\footnotesize
+\begin{tabular}{lcccccc}
+\toprule
+ & \multicolumn{2}{c}{CPU edge ($T{=}0$)} & \multicolumn{2}{c}{T4 GPU ($T{=}0$)} & \multicolumn{2}{c}{T4 GPU ($T{=}1$)} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}
+Method & Speedup & $\bar k$ & Speedup & $\bar k$ & Speedup & $\bar k$ \\
+\midrule
+Autoregressive (AR) & 1.00 & -- & 1.00 & -- & 1.00 & -- \\
+Fixed $k{=}1$ & 1.11$\pm$0.08 & 1.00 & 1.06$\pm$0.03 & 1.00 & 1.03$\pm$0.03 & 1.00 \\
+Fixed $k{=}2$ & 1.16$\pm$0.10 & 1.99 & 1.01$\pm$0.06 & 2.00 & 0.98$\pm$0.05 & 2.00 \\
+Fixed $k{=}4$ & 0.91$\pm$0.09 & 3.98 & 0.87$\pm$0.09 & 4.00 & 0.84$\pm$0.07 & 3.99 \\
+Fixed $k{=}8$ & -- & -- & 0.68$\pm$0.10 & 7.97 & 0.63$\pm$0.10 & 7.95 \\
+HF assisted [heuristic] & -- & -- & 0.89$\pm$0.07 & -- & 0.84$\pm$0.06 & -- \\
+AdaEDL (best $\lambda_0$) & 0.98$\pm$0.08$^{0.7}$ & 2.22 & 0.86$\pm$0.07$^{0.5}$ & 3.66 & 0.81$\pm$0.07$^{0.7}$ & 2.22 \\
+A-MTP: acc.+mem. (proposal policy) & 0.94$\pm$0.06 & 3.33 & 0.90$\pm$0.06 & 3.60 & 0.86$\pm$0.04 & 3.22 \\
+\textbf{A-MTP: acc.+mem.+lat.} & 1.12$\pm$0.10 & 1.46 & 1.00$\pm$0.05 & 1.40 & 0.97$\pm$0.03 & 0.93 \\
+A-MTP hybrid (+entropy stop) & 1.04$\pm$0.07 & 1.05 & 0.96$\pm$0.04 & 0.83 & 0.95$\pm$0.04 & 0.69 \\
+\bottomrule
+\end{tabular}
+\end{table*}

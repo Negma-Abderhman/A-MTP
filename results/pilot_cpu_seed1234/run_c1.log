@@ -1,0 +1,400 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795597314.515637     207 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{
+ "target": "Qwen/Qwen2.5-1.5B-Instruct",
+ "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cpu",
+ "dtype": "float32",
+ "load_4bit": false,
+ "target_params": 1543714304,
+ "draft_params": 494032768,
+ "shared_vocab": 151936,
+ "load_seconds": 10.3,
+ "transformers": "4.57.6",
+ "torch": "2.11.0+cu130",
+ "preset": "cpu_edge",
+ "args": {
+  "preset": "cpu_edge",
+  "target": null,
+  "draft": null,
+  "out": "/kaggle/working/amtp_cpu",
+  "scenarios": [
+   "stable"
+  ],
+  "quick": false,
+  "prompt_set": "specbench",
+  "max_prompt_tokens": 768,
+  "repeats": 1,
+  "resume": true,
+  "n_per_domain": 3,
+  "max_new": 96,
+  "temperatures": [
+   0.0
+  ],
+  "fixed_ks": [
+   1,
+   2,
+   4
+  ],
+  "k_max": 8,
+  "alpha": 0.3,
+  "tau_l": 0.4,
+  "tau_h": 0.7,
+  "adaedl_lambda0": 0.7,
+  "adaedl_lambdas": [
+   0.7,
+   0.9
+  ],
+  "workload_prompt_lens": [
+   64,
+   512,
+   1536
+  ],
+  "workload_out_lens": [
+   64,
+   256,
+   512
+  ],
+  "m_safe_gb": null,
+  "pressure_period": 32,
+  "net_period": 32,
+  "fidelity_samples": 500,
+  "no_hf": true,
+  "threads": 2,
+  "seed": 1234
+ },
+ "python": "3.13.16",
+ "cpu": "x86_64",
+ "cpu_threads": 2,
+ "ram_gb": 31.3,
+ "gpu": null,
+ "gpu_mem_gb": null,
+ "energy_available": false,
+ "m_safe_gb": 2.0,
+ "started": "2026-11-25 09:02:00"
+}
+
+stable:   0%|          | 0/162 [00:00<?, ?it/s]
+stable:   1%|          | 1/162 [00:29<1:19:00, 29.45s/it]
+stable:   1%|          | 2/162 [00:52<1:08:09, 25.56s/it]
+stable:   2%|▏         | 3/162 [01:12<1:01:13, 23.10s/it]
+stable:   2%|▏         | 4/162 [01:37<1:02:32, 23.75s/it]
+stable:   3%|▎         | 5/162 [02:01<1:02:25, 23.86s/it]
+stable:   4%|▎         | 6/162 [02:25<1:02:31, 24.05s/it]
+stable:   4%|▍         | 7/162 [02:53<1:05:34, 25.38s/it]
+stable:   5%|▍         | 8/162 [03:16<1:03:11, 24.62s/it]
+stable:   6%|▌         | 9/162 [03:39<1:01:24, 24.08s/it]
+stable:   6%|▌         | 10/162 [04:08<1:04:51, 25.60s/it]
+stable:   7%|▋         | 11/162 [04:32<1:03:08, 25.09s/it]
+stable:   7%|▋         | 12/162 [04:55<1:00:47, 24.32s/it]
+stable:   8%|▊         | 13/162 [05:23<1:03:18, 25.49s/it]
+stable:   9%|▊         | 14/162 [05:52<1:05:38, 26.61s/it]
+stable:   9%|▉         | 15/162 [06:21<1:06:41, 27.22s/it]
+stable:  10%|▉         | 16/162 [06:52<1:09:21, 28.50s/it]
+stable:  10%|█         | 17/162 [07:17<1:05:55, 27.28s/it]
+stable:  11%|█         | 18/162 [07:41<1:03:21, 26.40s/it]
+stable:  12%|█▏        | 19/162 [08:03<1:00:03, 25.20s/it]
+stable:  12%|█▏        | 20/162 [08:24<56:32, 23.89s/it]  
+stable:  13%|█▎        | 21/162 [08:44<53:13, 22.65s/it]
+stable:  14%|█▎        | 22/162 [09:15<58:48, 25.20s/it]
+stable:  14%|█▍        | 23/162 [09:42<59:20, 25.61s/it]
+stable:  15%|█▍        | 24/162 [10:07<58:36, 25.48s/it]
+stable:  15%|█▌        | 25/162 [10:32<58:15, 25.51s/it]
+stable:  16%|█▌        | 26/162 [10:54<55:02, 24.28s/it]
+stable:  17%|█▋        | 27/162 [11:15<52:44, 23.44s/it]
+stable:  17%|█▋        | 28/162 [11:20<39:46, 17.81s/it]
+stable:  18%|█▊        | 29/162 [11:25<31:13, 14.08s/it]
+stable:  19%|█▊        | 30/162 [11:31<25:32, 11.61s/it]
+stable:  19%|█▉        | 31/162 [11:40<23:23, 10.71s/it]
+stable:  20%|█▉        | 32/162 [11:47<20:43,  9.56s/it]
+stable:  20%|██        | 33/162 [11:54<18:50,  8.76s/it]
+stable:  21%|██        | 34/162 [11:59<16:30,  7.74s/it]
+stable:  22%|██▏       | 35/162 [12:05<15:08,  7.16s/it]
+stable:  22%|██▏       | 36/162 [12:11<14:23,  6.86s/it]
+stable:  23%|██▎       | 37/162 [12:17<13:52,  6.66s/it]
+stable:  23%|██▎       | 38/162 [12:24<13:48,  6.68s/it]
+stable:  24%|██▍       | 39/162 [12:31<13:55,  6.79s/it]
+stable:  25%|██▍       | 40/162 [12:41<15:39,  7.70s/it]
+stable:  25%|██▌       | 41/162 [12:49<16:09,  8.01s/it]
+stable:  26%|██▌       | 42/162 [12:58<16:17,  8.15s/it]
+stable:  27%|██▋       | 43/162 [13:05<15:24,  7.77s/it]
+stable:  27%|██▋       | 44/162 [13:13<15:15,  7.76s/it]
+stable:  28%|██▊       | 45/162 [13:20<15:06,  7.74s/it]
+stable:  28%|██▊       | 46/162 [13:27<14:07,  7.30s/it]
+stable:  29%|██▉       | 47/162 [13:32<12:54,  6.74s/it]
+stable:  30%|██▉       | 48/162 [13:38<12:20,  6.50s/it]
+stable:  30%|███       | 49/162 [13:45<12:24,  6.59s/it]
+stable:  31%|███       | 50/162 [13:52<12:30,  6.70s/it]
+stable:  31%|███▏      | 51/162 [13:59<12:35,  6.81s/it]
+stable:  32%|███▏      | 52/162 [14:05<12:12,  6.66s/it]
+stable:  33%|███▎      | 53/162 [14:11<11:45,  6.47s/it]
+stable:  33%|███▎      | 54/162 [14:18<11:51,  6.59s/it]
+stable:  34%|███▍      | 55/162 [14:55<28:16, 15.86s/it]
+stable:  35%|███▍      | 56/162 [15:31<38:26, 21.76s/it]
+stable:  35%|███▌      | 57/162 [16:07<45:39, 26.09s/it]
+stable:  36%|███▌      | 58/162 [16:51<54:23, 31.38s/it]
+stable:  36%|███▋      | 59/162 [17:30<57:45, 33.64s/it]
+stable:  37%|███▋      | 60/162 [18:10<1:00:43, 35.72s/it]
+stable:  38%|███▊      | 61/162 [18:56<1:05:14, 38.76s/it]
+stable:  38%|███▊      | 62/162 [19:33<1:03:40, 38.21s/it]
+stable:  39%|███▉      | 63/162 [20:09<1:01:42, 37.40s/it]
+stable:  40%|███▉      | 64/162 [20:49<1:02:30, 38.27s/it]
+stable:  40%|████      | 65/162 [21:28<1:02:27, 38.63s/it]
+stable:  41%|████      | 66/162 [22:06<1:01:21, 38.35s/it]
+stable:  41%|████▏     | 67/162 [22:51<1:03:53, 40.36s/it]
+stable:  42%|████▏     | 68/162 [23:37<1:05:46, 41.99s/it]
+stable:  43%|████▎     | 69/162 [24:21<1:06:12, 42.71s/it]
+stable:  43%|████▎     | 70/162 [25:08<1:07:26, 43.98s/it]
+stable:  44%|████▍     | 71/162 [25:48<1:04:45, 42.69s/it]
+stable:  44%|████▍     | 72/162 [26:28<1:02:55, 41.95s/it]
+stable:  45%|████▌     | 73/162 [27:03<59:07, 39.86s/it]  
+stable:  46%|████▌     | 74/162 [27:35<55:01, 37.52s/it]
+stable:  46%|████▋     | 75/162 [28:09<52:51, 36.45s/it]
+stable:  47%|████▋     | 76/162 [28:55<56:28, 39.40s/it]
+stable:  48%|████▊     | 77/162 [29:33<55:13, 38.98s/it]
+stable:  48%|████▊     | 78/162 [30:11<54:05, 38.64s/it]
+stable:  49%|████▉     | 79/162 [30:50<53:26, 38.63s/it]
+stable:  49%|████▉     | 80/162 [31:23<50:27, 36.92s/it]
+stable:  50%|█████     | 81/162 [31:56<48:14, 35.73s/it]
+stable:  51%|█████     | 82/162 [32:15<41:04, 30.80s/it]
+stable:  51%|█████     | 83/162 [32:32<35:00, 26.58s/it]
+stable:  52%|█████▏    | 84/162 [32:47<30:06, 23.16s/it]
+stable:  52%|█████▏    | 85/162 [33:10<29:29, 22.99s/it]
+stable:  53%|█████▎    | 86/162 [33:29<27:41, 21.86s/it]
+stable:  54%|█████▎    | 87/162 [33:50<26:55, 21.54s/it]
+stable:  54%|█████▍    | 88/162 [34:12<26:54, 21.81s/it]
+stable:  55%|█████▍    | 89/162 [34:29<24:41, 20.30s/it]
+stable:  56%|█████▌    | 90/162 [34:51<24:52, 20.73s/it]
+stable:  56%|█████▌    | 91/162 [34:57<19:28, 16.46s/it]
+stable:  57%|█████▋    | 92/162 [35:03<15:41, 13.44s/it]
+stable:  57%|█████▋    | 93/162 [35:10<12:57, 11.26s/it]
+stable:  58%|█████▊    | 94/162 [35:17<11:30, 10.15s/it]
+stable:  59%|█████▊    | 95/162 [35:25<10:25,  9.34s/it]
+stable:  59%|█████▉    | 96/162 [35:32<09:36,  8.73s/it]
+stable:  60%|█████▉    | 97/162 [35:38<08:40,  8.01s/it]
+stable:  60%|██████    | 98/162 [35:46<08:22,  7.84s/it]
+stable:  61%|██████    | 99/162 [35:53<08:06,  7.72s/it]
+stable:  62%|██████▏   | 100/162 [36:14<12:11, 11.80s/it]
+stable:  62%|██████▏   | 101/162 [36:33<14:00, 13.78s/it]
+stable:  63%|██████▎   | 102/162 [36:52<15:28, 15.47s/it]
+stable:  64%|██████▎   | 103/162 [37:20<18:48, 19.13s/it]
+stable:  64%|██████▍   | 104/162 [37:44<19:53, 20.57s/it]
+stable:  65%|██████▍   | 105/162 [38:08<20:29, 21.57s/it]
+stable:  65%|██████▌   | 106/162 [38:32<20:54, 22.40s/it]
+stable:  66%|██████▌   | 107/162 [38:53<20:13, 22.06s/it]
+stable:  67%|██████▋   | 108/162 [39:13<19:13, 21.36s/it]
+stable:  67%|██████▋   | 109/162 [39:42<20:52, 23.64s/it]
+stable:  68%|██████▊   | 110/162 [40:04<20:09, 23.26s/it]
+stable:  69%|██████▊   | 111/162 [40:25<19:09, 22.54s/it]
+stable:  69%|██████▉   | 112/162 [40:51<19:41, 23.62s/it]
+stable:  70%|██████▉   | 113/162 [41:16<19:24, 23.76s/it]
+stable:  70%|███████   | 114/162 [41:41<19:17, 24.12s/it]
+stable:  71%|███████   | 115/162 [42:10<20:09, 25.74s/it]
+stable:  72%|███████▏  | 116/162 [42:32<18:48, 24.54s/it]
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795599955.712619     234 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{
+ "target": "Qwen/Qwen2.5-1.5B-Instruct",
+ "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cpu",
+ "dtype": "float32",
+ "load_4bit": false,
+ "target_params": 1543714304,
+ "draft_params": 494032768,
+ "shared_vocab": 151936,
+ "load_seconds": 10.3,
+ "transformers": "4.57.6",
+ "torch": "2.11.0+cu130",
+ "preset": "cpu_edge",
+ "args": {
+  "preset": "cpu_edge",
+  "target": null,
+  "draft": null,
+  "out": "/kaggle/working/amtp_cpu",
+  "scenarios": [
+   "stable"
+  ],
+  "quick": false,
+  "prompt_set": "specbench",
+  "max_prompt_tokens": 768,
+  "repeats": 1,
+  "resume": true,
+  "n_per_domain": 3,
+  "max_new": 96,
+  "temperatures": [
+   0.0
+  ],
+  "fixed_ks": [
+   1,
+   2,
+   4
+  ],
+  "k_max": 8,
+  "alpha": 0.3,
+  "tau_l": 0.4,
+  "tau_h": 0.7,
+  "adaedl_lambda0": 0.7,
+  "adaedl_lambdas": [
+   0.7,
+   0.9
+  ],
+  "workload_prompt_lens": [
+   64,
+   512,
+   1536
+  ],
+  "workload_out_lens": [
+   64,
+   256,
+   512
+  ],
+  "m_safe_gb": null,
+  "pressure_period": 32,
+  "net_period": 32,
+  "fidelity_samples": 500,
+  "no_hf": true,
+  "threads": 2,
+  "seed": 1234
+ },
+ "python": "3.13.16",
+ "cpu": "x86_64",
+ "cpu_threads": 2,
+ "ram_gb": 31.3,
+ "gpu": null,
+ "gpu_mem_gb": null,
+ "energy_available": false,
+ "m_safe_gb": 2.0,
+ "started": "2026-11-25 09:46:01"
+}
+[resume] stable: 117 finished jobs found
+
+stable:   0%|          | 0/45 [00:00<?, ?it/s]
+stable:   2%|▏         | 1/45 [00:28<21:09, 28.85s/it]
+stable:   4%|▍         | 2/45 [00:51<18:00, 25.13s/it]
+stable:   7%|▋         | 3/45 [01:11<15:59, 22.84s/it]
+stable:   9%|▉         | 4/45 [01:36<16:08, 23.63s/it]
+stable:  11%|█         | 5/45 [02:00<15:54, 23.85s/it]
+stable:  13%|█▎        | 6/45 [02:25<15:40, 24.11s/it]
+stable:  16%|█▌        | 7/45 [02:51<15:37, 24.68s/it]
+stable:  18%|█▊        | 8/45 [03:14<14:57, 24.26s/it]
+stable:  20%|██        | 9/45 [03:37<14:14, 23.74s/it]
+stable:  22%|██▏       | 10/45 [04:05<14:44, 25.28s/it]
+stable:  24%|██▍       | 11/45 [04:29<13:59, 24.70s/it]
+stable:  27%|██▋       | 12/45 [04:50<13:02, 23.72s/it]
+stable:  29%|██▉       | 13/45 [05:17<13:06, 24.59s/it]
+stable:  31%|███       | 14/45 [05:43<12:54, 24.99s/it]
+stable:  33%|███▎      | 15/45 [06:08<12:37, 25.24s/it]
+stable:  36%|███▌      | 16/45 [06:37<12:41, 26.24s/it]
+stable:  38%|███▊      | 17/45 [07:01<11:55, 25.55s/it]
+stable:  40%|████      | 18/45 [07:25<11:16, 25.04s/it]
+stable:  42%|████▏     | 19/45 [07:39<09:26, 21.79s/it]
+stable:  44%|████▍     | 20/45 [07:57<08:39, 20.78s/it]
+stable:  47%|████▋     | 21/45 [08:15<07:58, 19.93s/it]
+stable:  49%|████▉     | 22/45 [08:36<07:43, 20.15s/it]
+stable:  51%|█████     | 23/45 [08:56<07:24, 20.20s/it]
+stable:  53%|█████▎    | 24/45 [09:16<07:02, 20.10s/it]
+stable:  56%|█████▌    | 25/45 [09:35<06:31, 19.59s/it]
+stable:  58%|█████▊    | 26/45 [09:53<06:06, 19.29s/it]
+stable:  60%|██████    | 27/45 [10:12<05:41, 18.99s/it]
+stable:  62%|██████▏   | 28/45 [10:52<07:12, 25.42s/it]
+stable:  64%|██████▍   | 29/45 [11:31<07:54, 29.65s/it]
+stable:  67%|██████▋   | 30/45 [12:10<08:03, 32.21s/it]
+stable:  69%|██████▉   | 31/45 [12:57<08:32, 36.61s/it]
+stable:  71%|███████   | 32/45 [13:39<08:16, 38.22s/it]
+stable:  73%|███████▎  | 33/45 [14:22<07:57, 39.79s/it]
+stable:  76%|███████▌  | 34/45 [15:07<07:36, 41.46s/it]
+stable:  78%|███████▊  | 35/45 [15:47<06:49, 40.96s/it]
+stable:  80%|████████  | 36/45 [16:32<06:18, 42.04s/it]
+stable:  82%|████████▏ | 37/45 [17:12<05:31, 41.40s/it]
+stable:  84%|████████▍ | 38/45 [17:49<04:42, 40.35s/it]
+stable:  87%|████████▋ | 39/45 [18:24<03:51, 38.64s/it]
+stable:  89%|████████▉ | 40/45 [19:03<03:12, 38.57s/it]
+stable:  91%|█████████ | 41/45 [19:41<02:34, 38.67s/it]
+stable:  93%|█████████▎| 42/45 [20:22<01:57, 39.25s/it]
+stable:  96%|█████████▌| 43/45 [21:02<01:18, 39.35s/it]
+stable:  98%|█████████▊| 44/45 [21:39<00:38, 38.82s/it]
+stable: 100%|██████████| 45/45 [22:18<00:00, 38.68s/it]
+stable: 100%|██████████| 45/45 [22:18<00:00, 29.73s/it]
+[done] stable in 22.3 min
+all done in 22.3 min -> /kaggle/working/amtp_cpu/
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795602246.648301     286 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+{
+ "target": "Qwen/Qwen2.5-1.5B-Instruct",
+ "draft": "Qwen/Qwen2.5-0.5B-Instruct",
+ "device": "cpu",
+ "dtype": "float32",
+ "load_4bit": false,
+ "target_params": 1543714304,
+ "draft_params": 494032768,
+ "shared_vocab": 151936,
+ "load_seconds": 28.2,
+ "transformers": "4.57.6",
+ "torch": "2.11.0+cu130",
+ "preset": "cpu_edge",
+ "args": {
+  "preset": "cpu_edge",
+  "target": null,
+  "draft": null,
+  "out": "/kaggle/working/amtp_cpu",
+  "scenarios": [
+   "stable"
+  ],
+  "quick": false,
+  "prompt_set": "specbench",
+  "max_prompt_tokens": 768,
+  "repeats": 1,
+  "resume": true,
+  "n_per_domain": 3,
+  "max_new": 96,
+  "temperatures": [
+   0.0
+  ],
+  "fixed_ks": [
+   1,
+   2,
+   4
+  ],
+  "k_max": 8,
+  "alpha": 0.3,
+  "tau_l": 0.4,
+  "tau_h": 0.7,
+  "adaedl_lambda0": 0.7,
+  "adaedl_lambdas": [
+   0.7,
+   0.9
+  ],
+  "workload_prompt_lens": [
+   64,
+   512,
+   1536
+  ],
+  "workload_out_lens": [
+   64,
+   256,
+   512
+  ],
+  "m_safe_gb": null,
+  "pressure_period": 32,
+  "net_period": 32,
+  "fidelity_samples": 500,
+  "no_hf": true,
+  "threads": 2,
+  "seed": 1234
+ },
+ "python": "3.13.16",
+ "cpu": "x86_64",
+ "cpu_threads": 2,
+ "ram_gb": 31.3,
+ "gpu": null,
+ "gpu_mem_gb": null,
+ "energy_available": false,
+ "m_safe_gb": 2.0,
+ "started": "2026-11-25 10:24:26"
+}
+[resume] stable: 162 finished jobs found
+
+stable: 0it [00:00, ?it/s]
+stable: 0it [00:00, ?it/s]
+[done] stable in 0.0 min
+all done in 0.0 min -> /kaggle/working/amtp_cpu/
