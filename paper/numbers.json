@@ -129,12 +129,12 @@
  "mem_adaedl": {
   "cpu": {
    "tps": 2.76,
-   "viol": 95,
+   "viol": 38,
    "on": 95
   },
   "gpu": {
    "tps": 18.45,
-   "viol": 317,
+   "viol": 119,
    "on": 322
   }
  },

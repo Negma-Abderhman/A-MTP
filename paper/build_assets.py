@@ -186,7 +186,7 @@ def mem_stats(Rs, m):
     g = [r for r in Rs if r["method"] == m]
     rr = [x for r in g for x in r["rounds"]]
     on = [x for x in rr if x["ballast"] == 1]
-    return dict(tps=np.mean([r["throughput_tps"] for r in g]), viol=sum(r["mem_violations"] for r in g), on=len(on),
+    return dict(tps=np.mean([r["throughput_tps"] for r in g]), viol=sum(1 for x in on if x["k"] > 1), on=len(on),
                 k_on=np.mean([x["k"] for x in on]) if on else np.nan)
 
 
@@ -199,7 +199,7 @@ for m, label in [("fixed_k4", "Fixed $k{=}4$"), ("fixed_k8", "Fixed $k{=}8$"), (
     lines.append(f"{label} & {c['tps']:.2f} & {c['k_on']:.2f} & {c['viol']}/{c['on']} & {gg['tps']:.1f} & {gg['k_on']:.2f} & {gg['viol']}/{gg['on']} \\\\")
 open(f"{P}/tables/memory.tex", "w").write(r"""\begin{table}[t]
 \centering
-\caption{Periodic memory pressure: a ballast buffer pushes free memory below $m_{\mathrm{safe}}$ for 32 of every 64 generated tokens. Tok/s is end-to-end throughput, $\bar k_{\downarrow}$ the mean speculation length while memory is low, and ``unsafe'' counts rounds with $k{>}1$ under low memory out of all low-memory rounds.}
+\caption{Periodic memory pressure: a ballast buffer pushes free memory below $m_{\mathrm{safe}}$ for 32 of every 64 generated tokens. Tok/s is end-to-end throughput, $\bar k_{\downarrow}$ the mean speculation length while memory is low, and ``unsafe'' counts rounds that drafted more than one token under low memory, out of all low-memory rounds. For AdaEDL, $k$ is the number of tokens actually drafted after its entropy stop. CPU: 12 prompts; T4: 18 prompts; $T{=}0$.}
 \label{tab:memory}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -221,7 +221,7 @@ for m, label in [("abl_acc", "Acceptance only"), ("abl_mem", "Memory only"), ("a
     lines.append(f"{label} & {c['tps']:.2f} & {c['viol']}/{c['on']} & {gg['tps']:.1f} & {gg['viol']}/{gg['on']} \\\\")
 open(f"{P}/tables/ablation.tex", "w").write(r"""\begin{table}[t]
 \centering
-\caption{Ablation of the controller's input signals under the memory-pressure protocol of Table~\ref{tab:memory}.}
+\caption{Ablation of the controller's input signals under the memory-pressure protocol of Table~\ref{tab:memory}. This is a separate run from Table~\ref{tab:memory} (CPU: 6 prompts, one per task; T4: 18 prompts), so its numbers differ slightly from Table~\ref{tab:memory}.}
 \label{tab:ablation}
 \footnotesize
 \setlength{\tabcolsep}{3pt}

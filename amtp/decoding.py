@@ -98,8 +98,6 @@ def spec_generate(target, draft, vocab, prompt_ids, max_new, temperature, eos, s
         k, g = controller.choose(free)
         k = max(0, min(k, max_new - len(out)))
         c1 = time.perf_counter()
-        # unsafe round: deeper-than-minimal speculation while free memory is below m_safe
-        violations += int(m_safe_ref is not None and free < m_safe_ref and k > 1)
 
         if k == 0:
             # --- autoregressive round (controller fallback): one target step, no drafting
@@ -113,6 +111,9 @@ def spec_generate(target, draft, vocab, prompt_ids, max_new, temperature, eos, s
         else:
             k, ta, tb, tc, n_acc, emitted = _spec_round(dm, tm, seq, k, temperature, gen, controller, timer,
                                                          net, len(out))
+        # unsafe round: more than one token actually drafted while free memory is below m_safe
+        # (counted after _spec_round, so an early entropy stop is taken into account)
+        violations += int(m_safe_ref is not None and free < m_safe_ref and k > 1)
         # --- truncate at EOS / budget, update state
         if not ignore_eos:
             for j, y in enumerate(emitted):

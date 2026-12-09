@@ -1,6 +1,6 @@
 \begin{table}[t]
 \centering
-\caption{Periodic memory pressure: a ballast buffer pushes free memory below $m_{\mathrm{safe}}$ for 32 of every 64 generated tokens. Tok/s is end-to-end throughput, $\bar k_{\downarrow}$ the mean speculation length while memory is low, and ``unsafe'' counts rounds with $k{>}1$ under low memory out of all low-memory rounds.}
+\caption{Periodic memory pressure: a ballast buffer pushes free memory below $m_{\mathrm{safe}}$ for 32 of every 64 generated tokens. Tok/s is end-to-end throughput, $\bar k_{\downarrow}$ the mean speculation length while memory is low, and ``unsafe'' counts rounds that drafted more than one token under low memory, out of all low-memory rounds. For AdaEDL, $k$ is the number of tokens actually drafted after its entropy stop. CPU: 12 prompts; T4: 18 prompts; $T{=}0$.}
 \label{tab:memory}
 \footnotesize
 \setlength{\tabcolsep}{2.5pt}
@@ -12,7 +12,7 @@ Method & Tok/s & $\bar k_{\downarrow}$ & Unsafe & Tok/s & $\bar k_{\downarrow}$ 
 \midrule
 Fixed $k{=}4$ & 2.52 & 4.00 & 74/74 & 18.5 & 3.93 & 243/248 \\
 Fixed $k{=}8$ & 2.10 & 8.00 & 57/57 & 14.3 & 7.65 & 195/198 \\
-AdaEDL ($\lambda_0{=}0.7$) & 2.76 & 1.86 & 95/95 & 18.5 & 1.90 & 317/322 \\
+AdaEDL ($\lambda_0{=}0.7$) & 2.76 & 1.86 & 38/95 & 18.5 & 1.90 & 119/322 \\
 A-MTP acc.+mem. & 2.91 & 1.00 & 0/130 & 21.6 & 1.00 & 0/425 \\
 A-MTP acc.+mem.+lat. & 3.02 & 0.81 & 0/151 & 21.7 & 0.44 & 0/571 \\
 A-MTP hybrid & 2.82 & 0.47 & 0/177 & 21.4 & 0.34 & 0/610 \\
